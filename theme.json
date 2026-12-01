@@ -19,7 +19,7 @@
       "Coleções por estilo em abas, sem recarregar a página",
       "Ficha de materiais e medidas montada a partir do produto",
       "Entrega agendada e montagem em destaque, na home e no produto",
-      "Três estilos prontos: Bétula, Oliva e Argila",
+      "Três estilos prontos, com cabeçalho, carrinho, rodapé e cards próprios",
       "Cores, fontes, cantos, botões e cards ajustáveis no editor visual"
     ],
     "changes": [
@@ -29,15 +29,15 @@
     "images": [
       {
         "src": "catalogo/inicio-computador.webp",
-        "alt": "Página inicial no computador, com o banner dividido da nova coleção"
+        "alt": "Página inicial no computador, no estilo Bétula, com o banner dividido da nova coleção"
       },
       {
         "src": "catalogo/inicio-celular.webp",
-        "alt": "Página inicial no celular"
+        "alt": "Página inicial no celular, no estilo Bétula"
       },
       {
         "src": "catalogo/produto-computador.webp",
-        "alt": "Página de produto no computador, com as miniaturas ao lado da foto e as vantagens da compra"
+        "alt": "Página de produto no computador, no estilo Oliva, com o cabeçalho centralizado e a descrição em abas"
       },
       {
         "src": "catalogo/produto-celular.webp",
@@ -45,11 +45,11 @@
       },
       {
         "src": "catalogo/categoria-computador.webp",
-        "alt": "Categoria no computador, com os atalhos para as subcategorias"
+        "alt": "Categoria no computador, no estilo Argila, com o cabeçalho mínimo e os cards sem moldura"
       },
       {
         "src": "catalogo/categoria-celular.webp",
-        "alt": "Categoria no celular"
+        "alt": "Categoria no celular, com os atalhos para as subcategorias"
       }
     ]
   }
