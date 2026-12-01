@@ -63,7 +63,7 @@ function FilterBar({ facets, state, href }: { facets: Facet[]; state: ListingSta
   return (
     <div className="filter-bar">
       {facets.map((group, index) => (
-        <div key={group.param + group.label} className="filter-pop">
+        <div key={group.param + group.label}>
           <button className="toolbar-button" popoverTarget={`filtro-${index}`} style={{ anchorName: `--filtro-${index}` } as CSSProperties} data-active={chosen(group) ? '' : undefined}>
             {group.label}
             {chosen(group) > 0 && ` (${chosen(group)})`}
