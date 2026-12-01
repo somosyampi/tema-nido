@@ -67,15 +67,18 @@ export function Action({ label, link, storeUrl, kind = 'primary' }: { label: str
 type Head = { eyebrow?: string | null; title?: string | null; text?: string | null; more?: { label: string; href: string } | null; align?: string; children?: ReactNode }
 
 export function SectionHead({ eyebrow, title, text, more, align, children }: Head) {
-  if (!eyebrow && !title && !text) return null
+  const written = eyebrow || title || text
+  if (!written && !more && !children) return null
 
   return (
     <header className="head" data-align={align}>
-      <div className="head-text">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <Title text={title ?? null} />
-        {text && <p className="lead">{text}</p>}
-      </div>
+      {written && (
+        <div className="head-text">
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <Title text={title ?? null} />
+          {text && <p className="lead">{text}</p>}
+        </div>
+      )}
       {more && (
         <a className="more" href={more.href}>
           {more.label}
