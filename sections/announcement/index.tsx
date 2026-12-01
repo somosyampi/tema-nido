@@ -29,6 +29,12 @@ export default function Announcement({ settings, store }: Props) {
   return (
     <div className="announcement" data-only-home={settings.only_home || undefined} data-moving={moving || undefined}>
       {settings.link ? <Link href={toRoute(settings.link, store.base_url)}>{track}</Link> : <p>{track}</p>}
+      {moving && (
+        <label className="announcement-pause">
+          <input type="checkbox" />
+          <span className="sr-only">Pausar as mensagens</span>
+        </label>
+      )}
     </div>
   )
 }

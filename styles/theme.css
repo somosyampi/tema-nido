@@ -372,6 +372,7 @@ yampi-section[data-space='large'] > .section {
 }
 
 .announcement {
+  position: relative;
   overflow: hidden;
   background: var(--announcement-background);
   color: var(--announcement-text);
@@ -434,9 +435,50 @@ yampi-section[data-space='large'] > .section {
     content: '·';
   }
 
-  .announcement:hover .announcement-track {
+  .announcement:is(:hover, :has(.announcement-pause input:checked)) .announcement-track {
     animation-play-state: paused;
   }
+
+  .announcement[data-moving] .announcement-pause {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    background: var(--announcement-background);
+    box-shadow: -12px 0 12px var(--announcement-background);
+  }
+
+  .announcement-pause::before {
+    content: '';
+    width: 9px;
+    height: 10px;
+    border-inline: 3px solid currentColor;
+  }
+
+  .announcement-pause:has(input:checked)::before {
+    width: 0;
+    border-width: 5px 0 5px 9px;
+    border-style: solid;
+    border-color: transparent transparent transparent currentColor;
+  }
+
+  .announcement-pause input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .announcement-pause:has(input:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: -6px;
+  }
+}
+
+.announcement-pause {
+  display: none;
 }
 
 @keyframes marquee {
