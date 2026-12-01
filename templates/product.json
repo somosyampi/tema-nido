@@ -5,6 +5,10 @@
       "type": "product-main"
     },
     {
+      "id": "specs",
+      "type": "product-specs"
+    },
+    {
       "id": "combos",
       "type": "product-combos"
     },

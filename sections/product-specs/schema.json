@@ -1,0 +1,26 @@
+{
+  "name": "Materiais e medidas",
+  "icon": "document-lines",
+  "pages": ["product"],
+  "limit": 1,
+  "settings": [
+    { "id": "eyebrow", "type": "text", "label": "Sobretítulo", "default": "Ficha técnica" },
+    { "id": "title", "type": "textarea", "label": "Título", "default": "Materiais e medidas" },
+    { "id": "text", "type": "textarea", "label": "Texto", "default": "Meça o espaço e a passagem por portas e corredores antes de escolher." },
+    { "id": "show_variations", "type": "boolean", "label": "Variações do produto", "group": "Linhas da ficha", "default": true, "help": "As linhas no formato \"Material: carvalho\" do campo de especificações do produto entram sempre." },
+    { "id": "show_brand", "type": "boolean", "label": "Marca", "group": "Linhas da ficha", "default": true },
+    { "id": "show_warranty", "type": "boolean", "label": "Garantia", "group": "Linhas da ficha", "default": true },
+    { "id": "show_reference", "type": "boolean", "label": "Referência", "group": "Linhas da ficha", "default": false },
+    { "id": "care_title", "type": "text", "label": "Título", "group": "Cuidados", "default": "Cuidados com a peça" },
+    {
+      "id": "care",
+      "type": "richtext",
+      "label": "Texto",
+      "group": "Cuidados",
+      "help": "Vale para todos os produtos. Vazio, o quadro não aparece.",
+      "default": [
+        { "type": "paragraph", "children": [{ "text": "Limpe com pano macio e seco. Evite produtos abrasivos e sol direto por muitas horas, que alteram a cor da madeira e dos tecidos." }] }
+      ]
+    }
+  ]
+}

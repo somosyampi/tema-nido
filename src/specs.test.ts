@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { specs as parse } from './specs.ts'
+
+const specs = (html: string | null) => parse(html, (text) => text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
+
+test('linhas "chave: valor" viram a ficha e o resto, notas', () => {
+  assert.deepEqual(specs('<p>Material: Carvalho</p><p>Medidas: 80 x 40 x 75 cm<br>Peso: 12 kg</p><p>Feito à mão.</p>'), {
+    rows: [['Material', 'Carvalho'], ['Medidas', '80 x 40 x 75 cm'], ['Peso', '12 kg']],
+    notes: ['Feito à mão.'],
+  })
+})
+
+test('tabela de duas colunas vira a ficha', () => {
+  assert.deepEqual(specs('<table><tr><td><b>Largura</b></td><td>2,10 m</td></tr><tr><td>Tecido</td><td>Linho</td></tr><tr><td colspan="2">Obs.</td></tr></table>'), {
+    rows: [['Largura', '2,10 m'], ['Tecido', 'Linho']],
+    notes: [],
+  })
+})
+
+test('texto corrido fica como veio', () => {
+  assert.equal(specs('<p>Uma poltrona confortável, com assento de espuma.</p><p>Atenção: lavar à mão.</p>'), null)
+  assert.equal(specs(null), null)
+})

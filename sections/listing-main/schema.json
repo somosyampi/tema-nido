@@ -22,7 +22,7 @@
           "label": "Centro"
         }
       ],
-      "default": "center"
+      "default": "left"
     },
     {
       "id": "show_breadcrumbs",
@@ -54,7 +54,8 @@
       "min": 2,
       "max": 5,
       "step": 1,
-      "default": 3
+      "default": 4,
+      "help": "Com os filtros na lateral, até três."
     },
     {
       "id": "columns_mobile",

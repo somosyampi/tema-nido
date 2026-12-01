@@ -8,6 +8,25 @@
   "static": true,
   "settings": [
     {
+      "id": "tagline",
+      "type": "textarea",
+      "label": "Frase",
+      "default": "Peças pensadas\npara a casa que acolhe.",
+      "help": "Em destaque, no alto do rodapé. Cada linha do texto é uma linha da frase."
+    },
+    {
+      "id": "show_description",
+      "type": "boolean",
+      "label": "Descrição da loja",
+      "default": true
+    },
+    {
+      "id": "show_payments",
+      "type": "boolean",
+      "label": "Formas de pagamento",
+      "default": true
+    },
+    {
       "id": "whatsapp",
       "type": "boolean",
       "label": "WhatsApp",
@@ -27,13 +46,6 @@
       "type": "boolean",
       "label": "E-mail",
       "group": "Contato",
-      "default": false
-    },
-    {
-      "id": "facebook",
-      "type": "boolean",
-      "label": "Facebook",
-      "group": "Redes sociais",
       "default": true
     },
     {
@@ -44,9 +56,9 @@
       "default": true
     },
     {
-      "id": "youtube",
+      "id": "facebook",
       "type": "boolean",
-      "label": "YouTube",
+      "label": "Facebook",
       "group": "Redes sociais",
       "default": true
     },
@@ -54,6 +66,13 @@
       "id": "pinterest",
       "type": "boolean",
       "label": "Pinterest",
+      "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "youtube",
+      "type": "boolean",
+      "label": "YouTube",
       "group": "Redes sociais",
       "default": true
     },

@@ -7,8 +7,14 @@
   "limit": 1,
   "settings": [
     {
-      "id": "title",
+      "id": "eyebrow",
       "type": "text",
+      "label": "Sobretítulo",
+      "default": "Combina com"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
       "label": "Título",
       "default": "Você também pode gostar"
     }

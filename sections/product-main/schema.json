@@ -7,6 +7,25 @@
   "static": true,
   "settings": [
     {
+      "id": "gallery",
+      "type": "select",
+      "label": "Miniaturas das fotos",
+      "group": "Fotos",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "side",
+          "label": "Ao lado"
+        },
+        {
+          "value": "below",
+          "label": "Embaixo"
+        }
+      ],
+      "default": "side",
+      "help": "No celular, as miniaturas ficam sempre embaixo."
+    },
+    {
       "id": "show_breadcrumbs",
       "type": "boolean",
       "label": "Trilha de navegação",
@@ -46,8 +65,8 @@
       "type": "text",
       "label": "Texto do botão de compra",
       "group": "Compra",
-      "placeholder": "Adicionar à sacola",
-      "default": "Adicionar à sacola"
+      "placeholder": "Adicionar ao carrinho",
+      "default": "Adicionar ao carrinho"
     },
     {
       "id": "low_stock",
@@ -59,6 +78,108 @@
       "max": 20,
       "step": 1,
       "default": 5
+    },
+    {
+      "id": "perks",
+      "type": "list",
+      "label": "Vantagens embaixo do botão",
+      "group": "Compra",
+      "max": 4,
+      "fields": [
+        {
+          "id": "icon",
+          "type": "select",
+          "label": "Ícone",
+          "display": "images",
+          "options": [
+            {
+              "value": "calendar",
+              "label": "Entrega agendada",
+              "image": "/icons/calendar.svg"
+            },
+            {
+              "value": "tools",
+              "label": "Montagem",
+              "image": "/icons/tools.svg"
+            },
+            {
+              "value": "truck",
+              "label": "Frete e entrega",
+              "image": "/icons/truck.svg"
+            },
+            {
+              "value": "ruler",
+              "label": "Medidas",
+              "image": "/icons/ruler.svg"
+            },
+            {
+              "value": "refresh",
+              "label": "Troca e devolução",
+              "image": "/icons/refresh.svg"
+            },
+            {
+              "value": "card",
+              "label": "Parcelamento",
+              "image": "/icons/card.svg"
+            },
+            {
+              "value": "pix",
+              "label": "Pix",
+              "image": "/icons/pix.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Garantia e segurança",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "leaf",
+              "label": "Sustentável",
+              "image": "/icons/leaf.svg"
+            },
+            {
+              "value": "box",
+              "label": "Embalagem",
+              "image": "/icons/box.svg"
+            },
+            {
+              "value": "chat",
+              "label": "Atendimento",
+              "image": "/icons/chat.svg"
+            },
+            {
+              "value": "star",
+              "label": "Qualidade",
+              "image": "/icons/star.svg"
+            },
+            {
+              "value": "gift",
+              "label": "Presente",
+              "image": "/icons/gift.svg"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Texto"
+        }
+      ],
+      "default": [
+        {
+          "icon": "calendar",
+          "text": "Entrega agendada, combinada depois da compra"
+        },
+        {
+          "icon": "tools",
+          "text": "Montagem disponível nas regiões atendidas"
+        },
+        {
+          "icon": "refresh",
+          "text": "7 dias para desistir da compra"
+        }
+      ]
     },
     {
       "id": "show_kits",
@@ -82,18 +203,36 @@
       "default": true
     },
     {
-      "id": "show_specifications",
-      "type": "boolean",
-      "label": "Detalhes",
-      "group": "Conteúdo",
-      "default": true
+      "id": "shipping_title",
+      "type": "text",
+      "label": "Título",
+      "group": "Entrega e montagem",
+      "default": "Entrega e montagem",
+      "help": "Vazio, o quadro não aparece."
     },
     {
-      "id": "show_shipping",
-      "type": "boolean",
-      "label": "Entrega e trocas",
-      "group": "Conteúdo",
-      "default": true
+      "id": "shipping_text",
+      "type": "richtext",
+      "label": "Texto",
+      "group": "Entrega e montagem",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "O frete e o prazo são calculados no checkout, a partir do seu CEP. Móveis grandes chegam com entrega agendada; consulte a montagem para a sua região."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Antes de comprar, confira as medidas da peça e da passagem por portas, escadas e elevadores."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
