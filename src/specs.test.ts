@@ -11,10 +11,10 @@ test('linhas "chave: valor" viram a ficha e o resto, notas', () => {
   })
 })
 
-test('tabela de duas colunas vira a ficha', () => {
-  assert.deepEqual(specs('<table><tr><td><b>Largura</b></td><td>2,10 m</td></tr><tr><td>Tecido</td><td>Linho</td></tr><tr><td colspan="2">Obs.</td></tr></table>'), {
+test('tabela de duas colunas vira a ficha e as outras linhas, notas', () => {
+  assert.deepEqual(specs('<table><tr><td><b>Largura</b></td><td>2,10 m</td></tr><tr><td>Tecido</td><td>Linho</td></tr><tr><td colspan="2">Lavar à mão.</td></tr></table>'), {
     rows: [['Largura', '2,10 m'], ['Tecido', 'Linho']],
-    notes: [],
+    notes: ['Lavar à mão.'],
   })
 })
 
