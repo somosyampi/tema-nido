@@ -37,6 +37,14 @@
     "media_shape": "var(--r)",
     "card_ratio": "4 / 5",
     "card_style": "outline",
-    "card_align": "left"
+    "card_align": "left",
+    "header_layout": "centered",
+    "header_transparent": false,
+    "mobile_menu": "full",
+    "footer_layout": "columns",
+    "cart_layout": "modal",
+    "product_gallery": "below",
+    "product_info": "tabs",
+    "listing_filters": "top"
   }
 }

@@ -9,19 +9,67 @@ import { Prose } from '@yampi/store-components/prose'
 import { RichText } from '@yampi/store-components/rich-text'
 import { Video } from '@yampi/store-components/video'
 import { Icon } from '../../src/icons'
+import type { ReactNode } from 'react'
 import type { Props, Settings } from '../../src/shared'
 
 const PHOTO_SIZES = '(min-width: 900px) 50vw, 92vw'
 const THUMB = { width: 72, height: 72 }
+const TILE = { width: 480, height: 480 }
 const KIT_LABELS = { add: 'Adicionar kit ao carrinho' }
+
+function Info({ tabs, panels }: { tabs: boolean; panels: { title: string; open?: boolean; body: ReactNode }[] }) {
+  if (!tabs) return panels.map((panel) => <Accordion key={panel.title} title={panel.title} open={panel.open}>{panel.body}</Accordion>)
+
+  return (
+    <div className="tabs info-tabs">
+      <fieldset className="tabs-list">
+        <legend className="sr-only">Informações do produto</legend>
+        {panels.map((panel, index) => (
+          <label key={panel.title} className="tab">
+            <input type="radio" name="informacoes" defaultChecked={index === 0} />
+            {panel.title}
+          </label>
+        ))}
+      </fieldset>
+      {panels.map((panel) => (
+        <div key={panel.title} className="tab-panel">
+          {panel.body}
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export default function ProductMain({ settings, store, model }: Props) {
   if (model.page !== 'product') return null
   const { product, siteUrl } = model
+  const gallery = model.settings.product_gallery ?? 'side'
   const perks: Settings[] = settings.perks.filter((perk: Settings) => perk.text)
+  const panels = [
+    product.description ? { title: 'Descrição', open: settings.description_open, body: <Prose html={product.description} /> } : null,
+    settings.shipping_title
+      ? {
+          title: settings.shipping_title as string,
+          body: (
+            <>
+              {settings.shipping_text?.length > 0 && <RichText value={settings.shipping_text} />}
+              {store.pages.length > 0 && (
+                <ul className="product-pages">
+                  {store.pages.map((page) => (
+                    <li key={page.slug}>
+                      <a href={`/atendimento/${page.slug}`}>{page.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ),
+        }
+      : null,
+  ].filter((panel) => panel !== null)
 
   return (
-    <div className="page product-page" data-gallery={settings.gallery}>
+    <div className="page product-page" data-gallery={gallery}>
       <JsonLd
         data={productSchema({
           id: product.id,
@@ -56,7 +104,7 @@ export default function ProductMain({ settings, store, model }: Props) {
         lowStock={settings.low_stock}
         groups={product.groups}
         sizes={PHOTO_SIZES}
-        thumb={THUMB}
+        thumb={gallery === 'grid' ? TILE : THUMB}
         labels={{ add: settings.add_label || 'Adicionar ao carrinho' }}
       >
         {perks.length > 0 && (
@@ -71,25 +119,7 @@ export default function ProductMain({ settings, store, model }: Props) {
         )}
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={KIT_LABELS} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
-        {product.description && (
-          <Accordion title="Descrição" open={settings.description_open}>
-            <Prose html={product.description} />
-          </Accordion>
-        )}
-        {settings.shipping_title && (
-          <Accordion title={settings.shipping_title}>
-            {settings.shipping_text?.length > 0 && <RichText value={settings.shipping_text} />}
-            {store.pages.length > 0 && (
-              <ul className="product-pages">
-                {store.pages.map((page) => (
-                  <li key={page.slug}>
-                    <a href={`/atendimento/${page.slug}`}>{page.name}</a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Accordion>
-        )}
+        {panels.length > 0 && <Info tabs={model.settings.product_info === 'tabs'} panels={panels} />}
       </ProductView>
     </div>
   )

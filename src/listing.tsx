@@ -2,7 +2,7 @@ import { Crumbs } from '@yampi/store-components/crumbs'
 import { FILTERS_ID, Filters } from '@yampi/store-components/filters'
 import { prose } from '@yampi/store-components/lib/format'
 import { fill, plural } from '@yampi/store-components/lib/labels'
-import { SORTS, listingHref, type ListingState, type Sort } from '@yampi/store-components/lib/routes'
+import { SORTS, listingHref, toggleFilter, type Facet, type ListingState, type Sort } from '@yampi/store-components/lib/routes'
 import type { Category } from '@yampi/store-components/lib/types'
 import type { ListingPage, Store } from '@yampi/storefront-core/model'
 import type { CSSProperties, ReactNode } from 'react'
@@ -57,13 +57,47 @@ function Pagination({ state, pages, href }: { state: ListingState; pages: number
   )
 }
 
+function FilterBar({ facets, state, href }: { facets: Facet[]; state: ListingState; href: (state: ListingState) => string }) {
+  const chosen = (group: Facet) => group.options.filter((option) => state.filters?.[group.param]?.includes(option.value)).length
+
+  return (
+    <div className="filter-bar">
+      {facets.map((group, index) => (
+        <div key={group.param + group.label} className="filter-pop">
+          <button className="toolbar-button" popoverTarget={`filtro-${index}`} style={{ anchorName: `--filtro-${index}` } as CSSProperties} data-active={chosen(group) ? '' : undefined}>
+            {group.label}
+            {chosen(group) > 0 && ` (${chosen(group)})`}
+          </button>
+          <ul id={`filtro-${index}`} popover="auto" className="filter-menu" style={{ positionAnchor: `--filtro-${index}` } as CSSProperties}>
+            {group.options.map((option) => (
+              <li key={option.value}>
+                <a href={href(toggleFilter(state, group.param, option.value))} rel="nofollow" aria-current={state.filters?.[group.param]?.includes(option.value) ? 'true' : undefined}>
+                  {option.color ? <span className="swatch" style={{ background: option.color }} /> : <span className="check" />}
+                  {option.label}
+                  {option.count !== undefined && <span className="note">{option.count}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {Object.values(state.filters ?? {}).flat().length > 0 && (
+        <a href={href({ sort_by: state.sort_by, page: 1 })} rel="nofollow" className="filters-clear">
+          Limpar filtros
+        </a>
+      )}
+    </div>
+  )
+}
+
 type ListingProps = { store: Store; listing: ListingPage; settings: Settings; globals: Settings; empty?: string; after?: ReactNode }
 
 export function ListingView({ store, listing, settings, globals, empty, after }: ListingProps) {
   const found = listing.context === 'category' ? findCategory(store.categories, listing.slug) : null
   const parent = found?.parent ?? found?.category
   const siblings = settings.show_subcategories ? (parent?.children?.data ?? []) : []
-  const facets = settings.filters === 'hidden' ? [] : listing.facets
+  const mode = globals.listing_filters ?? 'sidebar'
+  const facets = mode === 'hidden' ? [] : listing.facets
   const href = (state: ListingState) => listingHref(listing.base, state, listing.extra)
   const { state } = listing
   const sorts = ORDER.filter((sort) => settings[`sort_${sort}`] !== false)
@@ -71,7 +105,7 @@ export function ListingView({ store, listing, settings, globals, empty, after }:
   const style = { '--columns': settings.columns, '--columns-mobile': settings.columns_mobile } as CSSProperties
 
   return (
-    <div className="page listing" data-filters={facets.length ? settings.filters : 'hidden'} data-align={settings.title_align} style={style}>
+    <div className="page listing" data-filters={facets.length ? mode : 'hidden'} data-align={settings.title_align} style={style}>
       <header className="listing-head">
         {settings.show_breadcrumbs && <Crumbs trail={found?.parent ? [{ name: found.parent.name, href: `/${found.parent.slug}` }] : []} current={listing.title} siteUrl={listing.siteUrl} />}
         <h1>{listing.title}</h1>
@@ -91,7 +125,8 @@ export function ListingView({ store, listing, settings, globals, empty, after }:
       </header>
 
       <div className="toolbar">
-        {facets.length > 0 && (
+        {mode === 'top' && facets.length > 0 && <FilterBar facets={facets} state={state} href={href} />}
+        {mode !== 'top' && facets.length > 0 && (
           <button className="toolbar-button filters-open" popoverTarget={FILTERS_ID}>
             <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
               <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
@@ -118,7 +153,7 @@ export function ListingView({ store, listing, settings, globals, empty, after }:
       </div>
 
       <div className="listing-body">
-        <Filters facets={facets} state={state} base={listing.base} extra={listing.extra} total={listing.total} />
+        {mode !== 'top' && <Filters facets={facets} state={state} base={listing.base} extra={listing.extra} total={listing.total} />}
         <div className="listing-results">
           {listing.products.length > 0 ? <Grid products={listing.products} settings={globals} eager={4} sizes={SIZES} /> : <p className="empty">{empty || 'Nenhum produto encontrado.'}</p>}
           <Pagination state={state} pages={listing.pages} href={href} />

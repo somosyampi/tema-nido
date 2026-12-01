@@ -18,6 +18,11 @@ $ yampi theme push -m "Troca o título do banner"
 
 - Três estilos prontos, Bétula, Oliva e Argila, e as configurações de cores, fontes, cantos, espaçamento,
   botões, formato das fotos e cards de produto.
+- Variantes que os estilos combinam: cabeçalho com o logo à esquerda, no centro ou mínimo, fixo e
+  transparente sobre o banner; menu do celular em gaveta ou em tela cheia; carrinho em gaveta, janela ou
+  flutuante; rodapé com a marca grande, em colunas ou mínimo; três cards de produto; fotos do produto com
+  miniaturas ao lado, embaixo ou em grade; descrição em acordeão ou em abas; filtros na lateral, numa barra
+  no topo ou num painel.
 - Seções que valem em qualquer página: banner principal, compre por ambiente, compre o ambiente, coleções por
   estilo, vitrine de produtos, produtos em destaque, categorias, imagem com texto, texto, banners
   promocionais, carrossel de imagens, benefícios, depoimentos, perguntas frequentes e vídeo.

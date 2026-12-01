@@ -55,7 +55,7 @@
       "max": 5,
       "step": 1,
       "default": 4,
-      "help": "Com os filtros na lateral, até três."
+      "help": "Com os filtros na lateral, até três. O estilo dos filtros fica nas configurações do tema."
     },
     {
       "id": "columns_mobile",
@@ -66,29 +66,6 @@
       "max": 2,
       "step": 1,
       "default": 2
-    },
-    {
-      "id": "filters",
-      "type": "select",
-      "label": "Filtros",
-      "group": "Filtros",
-      "display": "buttons",
-      "options": [
-        {
-          "value": "sidebar",
-          "label": "Na lateral"
-        },
-        {
-          "value": "drawer",
-          "label": "Num painel"
-        },
-        {
-          "value": "hidden",
-          "label": "Esconder"
-        }
-      ],
-      "default": "sidebar",
-      "help": "No celular, os filtros abrem sempre num painel."
     },
     {
       "id": "sort_best_sellers",
