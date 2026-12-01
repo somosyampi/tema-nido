@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Principal 3 · Semana da mesa posta</title>
+<link rel="stylesheet" href="banners.css">
+<style>
+  .banner { background: var(--linho); }
+  .panel { left: 1120px; top: 0; width: 1280px; height: 1000px; background: var(--betula); }
+  .photo { left: 1220px; top: 190px; width: 1060px; height: 600px; border-radius: 48px; }
+  .photo img { object-position: 50% 55%; }
+  .bowl { left: 1150px; top: 620px; width: 330px; height: 330px; border: 16px solid var(--betula); }
+  .bowl img { object-position: 60% 50%; }
+  .seal { left: 2090px; top: 670px; width: 230px; height: 230px; background: var(--oliva); color: var(--nevoa); }
+  .seal p { font-size: 25px; line-height: 1.25; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+  .seal strong { display: block; font: 400 56px/1 Gloock, serif; letter-spacing: 0; text-transform: none; }
+  .copy { position: absolute; left: 190px; top: 50%; translate: 0 -50%; width: 900px; display: flex; flex-direction: column; align-items: flex-start; }
+  .eyebrow { font-size: 30px; color: var(--argila); }
+  .offer { display: grid; grid-template-columns: auto auto; align-items: end; margin-top: 30px; color: var(--argila); }
+  .offer .accent { grid-column: 1 / -1; font-size: 64px; line-height: 1; margin-bottom: -10px; }
+  .offer .title { font-size: 340px; line-height: 0.86; letter-spacing: -0.04em; }
+  .offer small { margin: 0 0 34px 22px; font: 600 62px/1 Outfit; letter-spacing: 0.04em; text-transform: uppercase; }
+  .lead { margin-top: 38px; max-width: 760px; font-size: 40px; color: var(--cinza); }
+  .lead strong { color: var(--tinta); font-weight: 500; }
+  .actions { display: flex; align-items: center; gap: 44px; margin-top: 54px; }
+  .cta { padding: 34px 60px; background: var(--argila); color: var(--nevoa); font-size: 34px; }
+  .note { max-width: 420px; font-size: 28px; line-height: 1.4; color: var(--cinza); }
+
+  @media (max-aspect-ratio: 1/1) {
+    .panel { left: 0; top: 0; width: 1080px; height: 640px; }
+    .photo { left: 70px; top: 60px; width: 940px; height: 480px; border-radius: 44px; }
+    .bowl { left: 40px; top: 390px; width: 240px; height: 240px; border-width: 14px; }
+    .seal { left: 820px; top: 420px; width: 200px; height: 200px; }
+    .seal p { font-size: 23px; }
+    .seal strong { font-size: 50px; }
+    .copy { left: 90px; top: 690px; translate: none; width: 900px; }
+    .eyebrow { font-size: 32px; }
+    .offer { margin-top: 18px; }
+    .offer .accent { font-size: 56px; }
+    .offer .title { font-size: 250px; }
+    .offer small { margin-bottom: 24px; font-size: 50px; }
+    .lead { margin-top: 26px; font-size: 44px; }
+    .actions { margin-top: 40px; }
+    .cta { padding: 36px 64px; font-size: 44px; }
+    .note { display: none; }
+  }
+</style>
+<body>
+  <main class="banner grain">
+    <div class="frame panel"></div>
+    <div class="frame photo"><img src="fotos/ceramicas.jpg" alt=""></div>
+    <div class="frame round bowl"><img src="fotos/tigela.jpg" alt=""></div>
+    <div class="badge seal"><p>Só esta<strong>semana</strong></p></div>
+    <div class="copy">
+      <p class="eyebrow">Semana da mesa posta</p>
+      <div class="offer">
+        <span class="accent">até</span>
+        <span class="title">30%</span>
+        <small>off</small>
+      </div>
+      <p class="lead"><span class="long">Em pratos, tigelas e travessas de <strong>cerâmica feita à mão</strong>, e nos linhos para a mesa.</span><span class="short">Em pratos, tigelas e travessas de <strong>cerâmica feita à mão</strong>.</span></p>
+      <div class="actions">
+        <span class="cta">Aproveitar a semana <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="note">Válido até domingo, enquanto durarem os estoques.</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
