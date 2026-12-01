@@ -22,6 +22,8 @@ uso; este arquivo, como trabalhar no tema.
 - `styles/`: um CSS só, com os tokens em `:root`, e o `fonts.css`.
 - `public/`: fontes, ícones e imagens, servidos em `/_yampi/tema/`. Os SVGs de `public/icons/` são as
   miniaturas que o editor mostra nas opções de ícone: têm os mesmos traços de `src/icons.tsx`.
+- `demo/banners/`: os banners de demonstração, com o HTML de origem e os créditos das fotos. Fica fora de
+  `public/`, então não vai no pacote do tema; as fotos não entram no git.
 
 ## Regras
 
