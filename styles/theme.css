@@ -2486,6 +2486,21 @@ body:not(:has(.home)) .announcement[data-only-home] {
   color: var(--color-background);
 }
 
+@media (max-width: 699px) {
+  .listing-head .chips {
+    flex-wrap: nowrap;
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .listing-head .chips a {
+    flex: none;
+  }
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
