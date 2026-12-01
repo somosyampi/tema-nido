@@ -79,6 +79,31 @@
       "label": "Legendas",
       "default": true,
       "help": "A legenda é o nome do banner."
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima da seção",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
     }
   ]
 }

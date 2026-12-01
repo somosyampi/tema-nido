@@ -322,6 +322,18 @@ button {
   margin: var(--block) auto 0;
 }
 
+yampi-section[data-space='none'] > .section {
+  margin-top: 0;
+}
+
+yampi-section[data-space='small'] > .section {
+  margin-top: calc(var(--block) * 0.45);
+}
+
+yampi-section[data-space='large'] > .section {
+  margin-top: calc(var(--block) * 1.5);
+}
+
 .section[data-tone] {
   padding: calc(var(--block) * 0.7) clamp(20px, 5vw, 64px);
   border-radius: var(--r);

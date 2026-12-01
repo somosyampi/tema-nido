@@ -22,7 +22,7 @@ function Sections({ model, sections = model.sections, group }: { model: Model; s
 
     return (
       // @ts-expect-error
-      <yampi-section key={section.id} data-id={section.id} data-type={section.type} data-group={group}>
+      <yampi-section key={section.id} data-id={section.id} data-type={section.type} data-group={group} data-space={section.settings.spacing ?? undefined}>
         {Own && <Own id={section.id} settings={section.settings} store={model.store} model={model} preview={model.preview === true} />}
       </yampi-section>
     )
