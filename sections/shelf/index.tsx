@@ -5,7 +5,12 @@ import { ExampleGrid, Grid, Hint, SectionHead, tone, type Props } from '../../sr
 
 export default function Shelf({ settings, model, preview }: Props) {
   const collection = settings.collection as CollectionValue | null
-  const style = { ...tone(settings), '--columns': settings.columns } as CSSProperties
+  const columns = settings.columns ?? 4
+  const rail = settings.layout === 'rail'
+  const style = { ...tone(settings), '--columns': columns } as CSSProperties
+  const sizes = rail
+    ? `(min-width: 1000px) ${Math.ceil(100 / (columns + 0.35))}vw, (min-width: 700px) 40vw, 64vw`
+    : `(min-width: 1000px) ${Math.ceil(100 / columns)}vw, (min-width: 700px) ${Math.ceil(100 / Math.min(columns, 4))}vw, 48vw`
   const marked = tone(settings) ? '' : undefined
 
   if (!collection?.products.length)
@@ -29,7 +34,7 @@ export default function Shelf({ settings, model, preview }: Props) {
       >
         {settings.layout === 'rail' && <RailButtons />}
       </SectionHead>
-      <Grid products={collection.products.slice(0, settings.count ?? 4)} settings={model.settings} className={settings.layout === 'rail' ? 'grid rail' : 'grid'} />
+      <Grid products={collection.products.slice(0, settings.count ?? 4)} settings={model.settings} sizes={sizes} className={rail ? 'grid rail' : 'grid'} />
     </section>
   )
 }

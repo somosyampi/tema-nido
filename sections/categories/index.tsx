@@ -15,6 +15,8 @@ export default function Categories({ settings, store }: Props) {
   const tiles = chosen.length ? chosen : store.categories.map((category) => ({ id: category.id, name: category.name, href: `/${category.slug}`, cover: category.category_cover ? https(category.category_cover) : null }))
   if (!tiles.length) return null
   const pills = settings.style === 'pill'
+  const columns = settings.columns ?? 6
+  const sizes = `(min-width: 1000px) ${Math.ceil(100 / columns)}vw, (min-width: 700px) ${Math.ceil(100 / Math.min(columns, 4))}vw, 34vw`
 
   return (
     <section className="section categories" data-style={settings.style} data-tone={tone(settings) ? '' : undefined} style={{ ...tone(settings), '--columns': settings.columns } as CSSProperties}>
@@ -25,7 +27,7 @@ export default function Categories({ settings, store }: Props) {
             <a href={tile.href}>
               {!pills && (
                 <span className="category-media">
-                  {tile.cover ? <Image src={tile.cover} alt="" fill sizes="(min-width: 900px) 15vw, 30vw" /> : <span className="category-initial">{tile.name.slice(0, 1)}</span>}
+                  {tile.cover ? <Image src={tile.cover} alt="" fill sizes={sizes} /> : <span className="category-initial">{tile.name.slice(0, 1)}</span>}
                 </span>
               )}
               <span className="category-name">{tile.name}</span>

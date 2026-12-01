@@ -9,7 +9,6 @@ import type { CSSProperties, ReactNode } from 'react'
 import { Grid, type Settings } from './shared'
 
 const ORDER: Sort[] = ['best_sellers', 'newest', 'rating', 'lowest_price', 'highest_price']
-const SIZES = '(min-width: 1200px) 300px, (min-width: 900px) 28vw, (min-width: 700px) 30vw, 46vw'
 
 function findCategory(categories: Category[], slug: string) {
   for (const category of categories) {
@@ -102,7 +101,10 @@ export function ListingView({ store, listing, settings, globals, empty, after }:
   const { state } = listing
   const sorts = ORDER.filter((sort) => settings[`sort_${sort}`] !== false)
   const filtering = Object.values(state.filters ?? {}).flat().length
-  const style = { '--columns': settings.columns, '--columns-mobile': settings.columns_mobile } as CSSProperties
+  const columns = settings.columns ?? 4
+  const style = { '--columns': columns, '--columns-mobile': settings.columns_mobile } as CSSProperties
+  const desktop = mode === 'sidebar' && facets.length ? `calc((100vw - 320px) / ${Math.min(columns, 3)})` : `${Math.ceil(100 / columns)}vw`
+  const sizes = `(min-width: 1000px) ${desktop}, (min-width: 700px) ${Math.ceil(100 / Math.min(columns, 4))}vw, ${Math.ceil(100 / (settings.columns_mobile ?? 2))}vw`
 
   return (
     <div className="page listing" data-filters={facets.length ? mode : 'hidden'} data-align={settings.title_align} style={style}>
@@ -155,7 +157,7 @@ export function ListingView({ store, listing, settings, globals, empty, after }:
       <div className="listing-body">
         {mode !== 'top' && <Filters facets={facets} state={state} base={listing.base} extra={listing.extra} total={listing.total} />}
         <div className="listing-results">
-          {listing.products.length > 0 ? <Grid products={listing.products} settings={globals} eager={4} sizes={SIZES} /> : <p className="empty">{empty || 'Nenhum produto encontrado.'}</p>}
+          {listing.products.length > 0 ? <Grid products={listing.products} settings={globals} eager={4} sizes={sizes} /> : <p className="empty">{empty || 'Nenhum produto encontrado.'}</p>}
           <Pagination state={state} pages={listing.pages} href={href} />
         </div>
       </div>
