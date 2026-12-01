@@ -3630,23 +3630,18 @@ button.gallery-main:enabled {
   }
 }
 
-.feedback:not(.tabs) > section,
-.feedback .tab-panel > section {
+.feedback > section {
   display: grid;
   gap: 24px;
+}
+
+.feedback > section + section {
+  margin-top: calc(var(--block) * 0.6);
 }
 
 .reviews > h2,
 .questions > h2 {
   font-size: calc(clamp(26px, 2.6vw, 36px) * var(--scale));
-}
-
-.feedback.tabs > .tab-panel :is(.reviews, .questions) > h2 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 
 .reviews-summary {
