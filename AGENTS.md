@@ -8,8 +8,10 @@ uso; este arquivo, como trabalhar no tema.
 
 - `theme.json`: nome, versão (semver), os hosts externos que as seções usam e o `catalog`, com o que o catálogo de
   temas mostra: descrição, destaques, novidades da versão, imagens de `public/catalogo/` e a loja de demonstração.
-- `config/`: as configurações globais (`settings_schema.json`) e os presets Bétula, Oliva e Argila. O Bétula
-  traz os valores padrão de tudo o que os outros dois mudam, para o lojista voltar ao começo.
+- `config/`: as configurações globais (`settings_schema.json`) e os presets Bétula, Oliva e Argila. As variantes
+  que valem na loja toda (cabeçalho, menu do celular, carrinho, rodapé, card de produto, fotos e informações do
+  produto, filtros) moram nas configurações globais, e cada preset combina as suas. O Bétula traz os valores
+  padrão de tudo o que os outros dois mudam, para o lojista voltar ao começo.
 - `sections/<nome>/`: o `schema.json`, que é o que o editor mostra, e o `index.tsx`, com o HTML da seção, que
   recebe as `SectionProps` do núcleo.
 - `templates/` e `groups/`: as seções iniciais de cada página, o cabeçalho e o rodapé.
