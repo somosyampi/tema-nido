@@ -1,39 +1,35 @@
-import { ProductGrid } from '@yampi/store-components/product-card'
 import type { CollectionValue } from '@yampi/storefront-core/model'
-import { CARD_LABELS, CARD_SIZES, EXAMPLE_IMAGE, Hint, type Props } from '../../src/shared'
-
-function Example({ title }: { title: string | null }) {
-  return (
-    <section className="section">
-      <header className="section-head">
-        <h2>{title || 'Vitrine de coleção'}</h2>
-      </header>
-      <ul className="grid">
-        {[1, 2, 3, 4].map((id) => (
-          <li key={id} className="card">
-            <span className="card-media">
-              <img className="example" src={EXAMPLE_IMAGE} alt="" />
-            </span>
-            <span className="card-name">Produto da coleção</span>
-          </li>
-        ))}
-      </ul>
-      <Hint>Escolha uma coleção para mostrar os produtos dela.</Hint>
-    </section>
-  )
-}
+import type { CSSProperties } from 'react'
+import { RailButtons } from '../../src/rail'
+import { ExampleGrid, Grid, Hint, SectionHead, tone, type Props } from '../../src/shared'
 
 export default function Shelf({ settings, model, preview }: Props) {
   const collection = settings.collection as CollectionValue | null
-  if (!collection?.products.length) return preview && <Example title={settings.title} />
+  const style = { ...tone(settings), '--columns': settings.columns } as CSSProperties
+  const marked = tone(settings) ? '' : undefined
+
+  if (!collection?.products.length)
+    return (
+      preview && (
+        <section className="section shelf" data-tone={marked} style={style}>
+          <SectionHead eyebrow={settings.eyebrow} title={settings.title || 'Vitrine de produtos'} text={settings.text} />
+          <ExampleGrid count={settings.columns ?? 4} />
+          <Hint>Escolha uma coleção para mostrar os produtos dela.</Hint>
+        </section>
+      )
+    )
 
   return (
-    <section className="section">
-      <header className="section-head">
-        <h2>{settings.title || collection.name}</h2>
-        <a href={`/${collection.slug}/l`}>Ver a coleção</a>
-      </header>
-      <ProductGrid products={collection.products} sizes={CARD_SIZES} quickBuy={model.settings.quick_buy !== false} labels={CARD_LABELS} />
+    <section className="section shelf" data-tone={marked} style={style}>
+      <SectionHead
+        eyebrow={settings.eyebrow}
+        title={settings.title || collection.name}
+        text={settings.text}
+        more={settings.more_label ? { label: settings.more_label, href: `/${collection.slug}/l` } : null}
+      >
+        {settings.layout === 'rail' && <RailButtons />}
+      </SectionHead>
+      <Grid products={collection.products.slice(0, settings.count ?? 4)} settings={model.settings} className={settings.layout === 'rail' ? 'grid rail' : 'grid'} />
     </section>
   )
 }

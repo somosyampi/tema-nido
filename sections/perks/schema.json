@@ -13,143 +13,162 @@
   ],
   "settings": [
     {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "help": "Vazio, a seção mostra só os itens."
+    },
+    {
       "id": "items",
       "type": "list",
       "label": "Itens",
-      "max": 12,
+      "max": 8,
       "fields": [
         {
           "id": "icon",
           "type": "select",
           "label": "Ícone",
+          "display": "images",
           "options": [
             {
-              "value": "money",
-              "label": "Desconto / Preço",
-              "image": "/icons/money.svg"
+              "value": "calendar",
+              "label": "Entrega agendada",
+              "image": "/icons/calendar.svg"
             },
             {
-              "value": "star-rating",
-              "label": "Favorito / Qualidade",
-              "image": "/icons/star-rating.svg"
+              "value": "tools",
+              "label": "Montagem",
+              "image": "/icons/tools.svg"
             },
             {
-              "value": "shipment",
-              "label": "Frete / Entrega",
-              "image": "/icons/shipment.svg"
+              "value": "truck",
+              "label": "Frete e entrega",
+              "image": "/icons/truck.svg"
             },
             {
-              "value": "billet",
-              "label": "Pagamento boleto",
-              "image": "/icons/billet.svg"
-            },
-            {
-              "value": "credit-card",
-              "label": "Pagamento cartão",
-              "image": "/icons/credit-card.svg"
-            },
-            {
-              "value": "pix",
-              "label": "Pagamento pix",
-              "image": "/icons/pix.svg"
-            },
-            {
-              "value": "clock",
-              "label": "Prazo / Tempo",
-              "image": "/icons/clock.svg"
-            },
-            {
-              "value": "gift",
-              "label": "Presente / Brinde",
-              "image": "/icons/gift.svg"
-            },
-            {
-              "value": "package",
-              "label": "Produto / Embalagem",
-              "image": "/icons/package.svg"
-            },
-            {
-              "value": "lock",
-              "label": "Segurança",
-              "image": "/icons/lock.svg"
-            },
-            {
-              "value": "support",
-              "label": "Suporte / Atendimento",
-              "image": "/icons/support.svg"
+              "value": "ruler",
+              "label": "Medidas",
+              "image": "/icons/ruler.svg"
             },
             {
               "value": "refresh",
-              "label": "Troca / Devolução",
+              "label": "Troca e devolução",
               "image": "/icons/refresh.svg"
+            },
+            {
+              "value": "card",
+              "label": "Parcelamento",
+              "image": "/icons/card.svg"
+            },
+            {
+              "value": "pix",
+              "label": "Pix",
+              "image": "/icons/pix.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Garantia e segurança",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "leaf",
+              "label": "Sustentável",
+              "image": "/icons/leaf.svg"
+            },
+            {
+              "value": "box",
+              "label": "Embalagem",
+              "image": "/icons/box.svg"
+            },
+            {
+              "value": "chat",
+              "label": "Atendimento",
+              "image": "/icons/chat.svg"
+            },
+            {
+              "value": "star",
+              "label": "Qualidade",
+              "image": "/icons/star.svg"
+            },
+            {
+              "value": "gift",
+              "label": "Presente",
+              "image": "/icons/gift.svg"
             }
           ],
-          "display": "images"
+          "default": "truck"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Título"
         },
         {
           "id": "text",
-          "type": "richtext",
+          "type": "textarea",
           "label": "Texto"
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link",
+          "help": "Opcional, para a página que explica o benefício."
         }
       ],
       "default": [
         {
-          "icon": "shipment",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Envio rápido e garantido",
-                  "bold": true
-                },
-                {
-                  "text": ", para todo Brasil"
-                }
-              ]
-            }
-          ]
+          "icon": "calendar",
+          "title": "Entrega agendada",
+          "text": "Combine o melhor dia para receber os móveis em casa."
         },
         {
-          "icon": "credit-card",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Parcele suas compras",
-                  "bold": true
-                },
-                {
-                  "text": " com cartão de crédito"
-                }
-              ]
-            }
-          ]
+          "icon": "tools",
+          "title": "Montagem",
+          "text": "Montagem por profissionais nas regiões atendidas."
         },
         {
-          "icon": "lock",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Loja confiável",
-                  "bold": true
-                },
-                {
-                  "text": " com tecnologia segura"
-                }
-              ]
-            }
-          ]
+          "icon": "truck",
+          "title": "Envio para todo o Brasil",
+          "text": "Embalagem reforçada, da nossa casa até a sua."
+        },
+        {
+          "icon": "card",
+          "title": "Parcele sem juros",
+          "text": "No cartão de crédito, ou com desconto no Pix."
         }
       ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "row",
+          "label": "Em linha"
+        },
+        {
+          "value": "cards",
+          "label": "Em cartões"
+        }
+      ],
+      "default": "row"
     },
     {
       "id": "icon_color",
       "type": "color",
       "label": "Cor dos ícones"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Cor de fundo"
     },
     {
       "id": "text_color",
