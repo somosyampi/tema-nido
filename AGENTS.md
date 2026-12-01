@@ -1,33 +1,38 @@
-# tema-eleganzio
+# tema-nido
 
-O Eleganzio é um tema da vitrine nova da Yampi. A plataforma da Yampi monta o modelo de cada página com o
-núcleo (`@yampi/storefront-core`), e o tema só devolve o HTML. O [README](README.md) explica o uso; este
-arquivo, como trabalhar no tema.
+O Nido é um tema de casa e decoração da vitrine nova da Yampi. A plataforma da Yampi monta o modelo de cada
+página com o núcleo (`@yampi/storefront-core`), e o tema só devolve o HTML. O [README](README.md) explica o
+uso; este arquivo, como trabalhar no tema.
 
 ## Onde fica cada coisa
 
 - `theme.json`: nome, versão (semver), os hosts externos que as seções usam e o `catalog`, com o que o catálogo de
   temas mostra: descrição, destaques, novidades da versão, imagens de `public/catalogo/` e a loja de demonstração.
-- `config/`: as configurações globais (`settings_schema.json`) e os presets.
+- `config/`: as configurações globais (`settings_schema.json`) e os presets Bétula, Oliva e Argila. O Bétula
+  traz os valores padrão de tudo o que os outros dois mudam, para o lojista voltar ao começo.
 - `sections/<nome>/`: o `schema.json`, que é o que o editor mostra, e o `index.tsx`, com o HTML da seção, que
-  recebe as `SectionProps` do núcleo. Seção ainda sem `index.tsx` sai do `switch` do `src/page.tsx` até migrar.
+  recebe as `SectionProps` do núcleo.
 - `templates/` e `groups/`: as seções iniciais de cada página, o cabeçalho e o rodapé.
 - `src/`: o Worker (`index.tsx`), a montagem da página (`page.tsx`), o código do navegador e as ilhas
-  (`client.tsx`), o que mais de uma seção usa (`shared.tsx`) e os substitutos de `next/*` (`shims/`).
-- `styles/`: um CSS só, com os tokens em `:root`.
-- `public/`: fontes e imagens, servidas em `/_yampi/tema/`.
+  (`client.tsx`, `rail.tsx`), o card, a grade e os cabeçalhos de seção (`shared.tsx`), a vitrine das
+  categorias e da busca (`listing.tsx`), os ícones (`icons.tsx`), a ficha de materiais e medidas (`specs.ts`,
+  com o teste ao lado) e os substitutos de `next/*` (`shims/`).
+- `styles/`: um CSS só, com os tokens em `:root`, e o `fonts.css`.
+- `public/`: fontes, ícones e imagens, servidos em `/_yampi/tema/`. Os SVGs de `public/icons/` são as
+  miniaturas que o editor mostra nas opções de ícone: têm os mesmos traços de `src/icons.tsx`.
 
 ## Regras
 
 1. **O tema só desenha.** Recebe o modelo pronto e devolve HTML; não busca dados nem chama API. Os valores
    de cada loja vêm do editor, pela API, e nunca moram no tema.
 2. **O HTML de cada seção mora na pasta dela.** Do `@yampi/store-components`, use só as peças de comportamento
-   (preço, card de produto, carrinho, variação, `https`), não seções inteiras.
+   (preço, carrinho, variação, filtros, `https`), não seções inteiras.
 3. **Só quatro pacotes:** `react`, `react-dom`, `@yampi/store-components` e `@yampi/storefront-core`, além dos
    arquivos do tema. O build roda sem rede, com as versões que a plataforma escolhe, e recusa qualquer outro
    import.
-4. **JavaScript no navegador só onde HTML e CSS não chegam.** Uma ilha é um componente `'use client'`,
-   exportado pelo nome, com duas pontas que usam o mesmo nome:
+4. **JavaScript no navegador só onde HTML e CSS não chegam.** Menu, filtros e ordenação são popover, abas são
+   rádios, perguntas são `<details>` e os carrosséis rolam com scroll-snap. Uma ilha é um componente
+   `'use client'`, exportado pelo nome, com duas pontas que usam o mesmo nome:
    - no servidor, ele é desenhado dentro do `island()` do `src/island.tsx`, que põe o marcador `yampi-island`
      com o nome e as props;
    - no navegador, o `src/client.tsx` o registra no `ISLANDS`.
@@ -38,14 +43,18 @@ arquivo, como trabalhar no tema.
    das lojas.
 6. **Host externo** (imagem, iframe) que uma seção usa é declarado em `hosts`, no `theme.json`, e o build
    confere o formato.
-7. **Um CSS só,** sem framework: cada regra pesa em todas as páginas.
+7. **Um CSS só,** sem framework: cada regra pesa em todas as páginas. Cores, fontes e medidas vêm dos tokens,
+   que as configurações globais trocam.
+8. **Fontes do próprio tema.** Só `woff2`, dos subconjuntos latino e latino estendido, com licença aberta; nada
+   carregado do Google em tempo de execução. Fonte nova entra no `fonts.css`, nas opções do
+   `settings_schema.json` e no pré-carregamento do `src/index.tsx`.
 
 ## Antes de dar por pronto
 
-- `npm run build`: valida o contrato e compila.
-- Confira no navegador as páginas que a mudança toca, pelo conteúdo, na prévia de uma loja de teste: o
-  `yampi theme push` devolve o link.
-- Numa migração de seção, o HTML tem de sair igual ao de antes, página por página.
+- `npm run build`: valida o contrato e compila. `npm test`: a ficha de materiais e medidas.
+- Confira no navegador as páginas que a mudança toca, pelo conteúdo, no computador e no celular, na prévia de
+  uma loja de teste: o `yampi theme push` devolve o link.
+- Mudou uma configuração global? Confira os três presets.
 
 ## Publicação
 
