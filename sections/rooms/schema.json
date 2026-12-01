@@ -1,20 +1,55 @@
 {
   "name": "Compre por ambiente",
   "icon": "grid-2-plus",
-  "pages": ["home", "product", "listing", "search", "page"],
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
   "settings": [
-    { "id": "eyebrow", "type": "text", "label": "Sobretítulo", "default": "Ambientes" },
-    { "id": "title", "type": "textarea", "label": "Título", "default": "Compre por ambiente" },
-    { "id": "text", "type": "textarea", "label": "Texto", "default": "Escolha o cômodo e encontre peças que conversam entre si." },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Ambientes"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Compre por ambiente"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Escolha o cômodo e encontre peças que conversam entre si."
+    },
     {
       "id": "items",
       "type": "list",
       "label": "Ambientes",
       "max": 8,
       "fields": [
-        { "id": "category", "type": "category", "label": "Categoria" },
-        { "id": "name", "type": "text", "label": "Nome", "help": "Vazio, vale o nome da categoria." },
-        { "id": "banners", "type": "banners", "label": "Foto", "max": 1 },
+        {
+          "id": "category",
+          "type": "category",
+          "label": "Categoria"
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Nome",
+          "help": "Vazio, vale o nome da categoria."
+        },
+        {
+          "id": "banners",
+          "type": "banners",
+          "label": "Foto",
+          "max": 1
+        },
         {
           "id": "icon",
           "type": "select",
@@ -22,24 +57,72 @@
           "help": "Aparece quando o ambiente não tem foto.",
           "display": "images",
           "options": [
-            { "value": "sofa", "label": "Sala", "image": "/icons/sofa.svg" },
-            { "value": "bed", "label": "Quarto", "image": "/icons/bed.svg" },
-            { "value": "kitchen", "label": "Cozinha", "image": "/icons/kitchen.svg" },
-            { "value": "dining", "label": "Sala de jantar", "image": "/icons/dining.svg" },
-            { "value": "bath", "label": "Banheiro", "image": "/icons/bath.svg" },
-            { "value": "office", "label": "Escritório", "image": "/icons/office.svg" },
-            { "value": "garden", "label": "Área externa", "image": "/icons/garden.svg" },
-            { "value": "decor", "label": "Decoração", "image": "/icons/decor.svg" },
-            { "value": "home", "label": "Casa", "image": "/icons/home.svg" }
+            {
+              "value": "sofa",
+              "label": "Sala",
+              "image": "/icons/sofa.svg"
+            },
+            {
+              "value": "bed",
+              "label": "Quarto",
+              "image": "/icons/bed.svg"
+            },
+            {
+              "value": "kitchen",
+              "label": "Cozinha",
+              "image": "/icons/kitchen.svg"
+            },
+            {
+              "value": "dining",
+              "label": "Sala de jantar",
+              "image": "/icons/dining.svg"
+            },
+            {
+              "value": "bath",
+              "label": "Banheiro",
+              "image": "/icons/bath.svg"
+            },
+            {
+              "value": "office",
+              "label": "Escritório",
+              "image": "/icons/office.svg"
+            },
+            {
+              "value": "garden",
+              "label": "Área externa",
+              "image": "/icons/garden.svg"
+            },
+            {
+              "value": "decor",
+              "label": "Decoração",
+              "image": "/icons/decor.svg"
+            },
+            {
+              "value": "home",
+              "label": "Casa",
+              "image": "/icons/home.svg"
+            }
           ],
           "default": "home"
         }
       ],
       "default": [
-        { "name": "Sala", "icon": "sofa" },
-        { "name": "Quarto", "icon": "bed" },
-        { "name": "Cozinha", "icon": "kitchen" },
-        { "name": "Banheiro", "icon": "bath" }
+        {
+          "name": "Sala",
+          "icon": "sofa"
+        },
+        {
+          "name": "Quarto",
+          "icon": "bed"
+        },
+        {
+          "name": "Cozinha",
+          "icon": "kitchen"
+        },
+        {
+          "name": "Banheiro",
+          "icon": "bath"
+        }
       ]
     },
     {
@@ -48,13 +131,35 @@
       "label": "Estilo",
       "display": "buttons",
       "options": [
-        { "value": "photo", "label": "Fotos" },
-        { "value": "icon", "label": "Ícones" }
+        {
+          "value": "photo",
+          "label": "Fotos"
+        },
+        {
+          "value": "icon",
+          "label": "Ícones"
+        }
       ],
       "default": "photo"
     },
-    { "id": "columns", "type": "number", "label": "Ambientes por linha no computador", "min": 2, "max": 6, "step": 1, "default": 4 },
-    { "id": "background_color", "type": "color", "label": "Cor de fundo" },
-    { "id": "text_color", "type": "color", "label": "Cor do texto" }
+    {
+      "id": "columns",
+      "type": "number",
+      "label": "Ambientes por linha no computador",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Cor de fundo"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto"
+    }
   ]
 }

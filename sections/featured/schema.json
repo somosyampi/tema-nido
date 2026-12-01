@@ -1,17 +1,71 @@
 {
   "name": "Produtos em destaque",
   "icon": "image-banner-marketing",
-  "pages": ["home", "product", "listing", "search", "page"],
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
   "settings": [
-    { "id": "eyebrow", "type": "text", "label": "Sobretítulo", "default": "Em destaque" },
-    { "id": "title", "type": "textarea", "label": "Título", "default": "Escolhas da casa" },
-    { "id": "text", "type": "textarea", "label": "Texto", "default": "Peças que a gente usaria na própria sala, escolhidas a dedo." },
-    { "id": "banners", "type": "banners", "label": "Foto", "max": 1 },
-    { "id": "products", "type": "products", "label": "Produtos", "max": 4 },
-    { "id": "cta_label", "type": "text", "label": "Botão", "help": "Vazio, o botão não aparece." },
-    { "id": "cta_link", "type": "url", "label": "Link do botão", "default": "/" },
-    { "id": "flip", "type": "boolean", "label": "Foto à direita", "default": false },
-    { "id": "background_color", "type": "color", "label": "Cor de fundo" },
-    { "id": "text_color", "type": "color", "label": "Cor do texto" }
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Em destaque"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Escolhas da casa"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Peças que a gente usaria na própria sala, escolhidas a dedo."
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Foto",
+      "max": 1
+    },
+    {
+      "id": "products",
+      "type": "products",
+      "label": "Produtos",
+      "max": 4
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão",
+      "help": "Vazio, o botão não aparece."
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão",
+      "default": "/"
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Foto à direita",
+      "default": false
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Cor de fundo"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto"
+    }
   ]
 }

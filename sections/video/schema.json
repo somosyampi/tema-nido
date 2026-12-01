@@ -1,20 +1,49 @@
 {
   "name": "Vídeo",
   "icon": "youtube",
-  "pages": ["home", "product", "listing", "search", "page"],
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
   "settings": [
-    { "id": "eyebrow", "type": "text", "label": "Sobretítulo" },
-    { "id": "title", "type": "textarea", "label": "Título", "default": "Por dentro do ateliê" },
-    { "id": "text", "type": "textarea", "label": "Texto" },
-    { "id": "url", "type": "url", "label": "Link do vídeo no YouTube" },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Por dentro do ateliê"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto"
+    },
+    {
+      "id": "url",
+      "type": "url",
+      "label": "Link do vídeo no YouTube"
+    },
     {
       "id": "layout",
       "type": "select",
       "label": "Layout",
       "display": "buttons",
       "options": [
-        { "value": "wide", "label": "Largo" },
-        { "value": "split", "label": "Ao lado do texto" }
+        {
+          "value": "wide",
+          "label": "Largo"
+        },
+        {
+          "value": "split",
+          "label": "Ao lado do texto"
+        }
       ],
       "default": "wide"
     }

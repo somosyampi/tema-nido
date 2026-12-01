@@ -1,30 +1,99 @@
 {
   "name": "Compre o ambiente",
   "icon": "image-banner-marketing",
-  "pages": ["home", "product", "listing", "search", "page"],
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
   "settings": [
-    { "id": "eyebrow", "type": "text", "label": "Sobretítulo", "default": "Inspiração" },
-    { "id": "title", "type": "textarea", "label": "Título", "default": "Compre o ambiente" },
-    { "id": "text", "type": "textarea", "label": "Texto", "default": "Toque nos pontos da foto para conhecer cada peça deste cantinho." },
-    { "id": "banners", "type": "banners", "label": "Foto do ambiente", "max": 1, "help": "Os pontos seguem a arte do computador também no celular." },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Inspiração"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Compre o ambiente"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Toque nos pontos da foto para conhecer cada peça deste cantinho."
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Foto do ambiente",
+      "max": 1,
+      "help": "Os pontos seguem a arte do computador também no celular."
+    },
     {
       "id": "spots",
       "type": "list",
       "label": "Pontos",
       "max": 6,
       "fields": [
-        { "id": "product", "type": "product", "label": "Produto" },
-        { "id": "x", "type": "number", "label": "Da esquerda para a direita (%)", "min": 0, "max": 100, "step": 1, "default": 50 },
-        { "id": "y", "type": "number", "label": "De cima para baixo (%)", "min": 0, "max": 100, "step": 1, "default": 50 }
+        {
+          "id": "product",
+          "type": "product",
+          "label": "Produto"
+        },
+        {
+          "id": "x",
+          "type": "number",
+          "label": "Da esquerda para a direita (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        },
+        {
+          "id": "y",
+          "type": "number",
+          "label": "De cima para baixo (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        }
       ],
       "default": [
-        { "x": 28, "y": 62 },
-        { "x": 55, "y": 38 },
-        { "x": 76, "y": 70 }
+        {
+          "x": 28,
+          "y": 62
+        },
+        {
+          "x": 55,
+          "y": 38
+        },
+        {
+          "x": 76,
+          "y": 70
+        }
       ]
     },
-    { "id": "flip", "type": "boolean", "label": "Foto à direita", "default": false },
-    { "id": "background_color", "type": "color", "label": "Cor de fundo" },
-    { "id": "text_color", "type": "color", "label": "Cor do texto" }
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Foto à direita",
+      "default": false
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Cor de fundo"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto"
+    }
   ]
 }

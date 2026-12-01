@@ -1,28 +1,88 @@
 {
   "name": "Vitrine de produtos",
   "icon": "collections-grid",
-  "pages": ["home", "product", "listing", "search", "page"],
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
   "settings": [
-    { "id": "eyebrow", "type": "text", "label": "Sobretítulo" },
-    { "id": "title", "type": "textarea", "label": "Título", "help": "Vazio, vale o nome da coleção." },
-    { "id": "text", "type": "textarea", "label": "Texto" },
-    { "id": "collection", "type": "collection", "label": "Coleção", "products": 12 },
-    { "id": "count", "type": "number", "label": "Quantos produtos mostrar", "min": 2, "max": 12, "step": 1, "default": 4 },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "help": "Vazio, vale o nome da coleção."
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto"
+    },
+    {
+      "id": "collection",
+      "type": "collection",
+      "label": "Coleção",
+      "products": 12
+    },
+    {
+      "id": "count",
+      "type": "number",
+      "label": "Quantos produtos mostrar",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
     {
       "id": "layout",
       "type": "select",
       "label": "Layout",
       "display": "buttons",
       "options": [
-        { "value": "grid", "label": "Grade" },
-        { "value": "rail", "label": "Carrossel" }
+        {
+          "value": "grid",
+          "label": "Grade"
+        },
+        {
+          "value": "rail",
+          "label": "Carrossel"
+        }
       ],
       "default": "grid",
       "help": "No carrossel, os produtos deslizam para o lado."
     },
-    { "id": "columns", "type": "number", "label": "Produtos por linha no computador", "min": 2, "max": 5, "step": 1, "default": 4 },
-    { "id": "more_label", "type": "text", "label": "Link para a coleção", "default": "Ver tudo", "help": "Vazio, o link não aparece." },
-    { "id": "background_color", "type": "color", "label": "Cor de fundo" },
-    { "id": "text_color", "type": "color", "label": "Cor do texto" }
+    {
+      "id": "columns",
+      "type": "number",
+      "label": "Produtos por linha no computador",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "id": "more_label",
+      "type": "text",
+      "label": "Link para a coleção",
+      "default": "Ver tudo",
+      "help": "Vazio, o link não aparece."
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Cor de fundo"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto"
+    }
   ]
 }

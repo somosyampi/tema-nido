@@ -1,7 +1,11 @@
 {
   "name": "Banner principal",
   "icon": "principal-banner",
-  "pages": ["home", "listing", "page"],
+  "pages": [
+    "home",
+    "listing",
+    "page"
+  ],
   "limit": 1,
   "settings": [
     {
@@ -10,14 +14,50 @@
       "label": "Banners",
       "max": 4,
       "fields": [
-        { "id": "banners", "type": "banners", "label": "Imagem", "max": 1, "help": "Vazio, o texto aparece sobre a cor do painel." },
-        { "id": "eyebrow", "type": "text", "label": "Sobretítulo" },
-        { "id": "title", "type": "textarea", "label": "Título", "help": "Cada linha do texto é uma linha do título." },
-        { "id": "text", "type": "textarea", "label": "Texto" },
-        { "id": "cta_label", "type": "text", "label": "Botão", "help": "Vazio, o botão não aparece." },
-        { "id": "cta_link", "type": "url", "label": "Link do botão" },
-        { "id": "link_label", "type": "text", "label": "Link secundário" },
-        { "id": "link_url", "type": "url", "label": "Endereço do link secundário" }
+        {
+          "id": "banners",
+          "type": "banners",
+          "label": "Imagem",
+          "max": 1,
+          "help": "Vazio, o texto aparece sobre a cor do painel."
+        },
+        {
+          "id": "eyebrow",
+          "type": "text",
+          "label": "Sobretítulo"
+        },
+        {
+          "id": "title",
+          "type": "textarea",
+          "label": "Título",
+          "help": "Cada linha do texto é uma linha do título."
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": "Texto"
+        },
+        {
+          "id": "cta_label",
+          "type": "text",
+          "label": "Botão",
+          "help": "Vazio, o botão não aparece."
+        },
+        {
+          "id": "cta_link",
+          "type": "url",
+          "label": "Link do botão"
+        },
+        {
+          "id": "link_label",
+          "type": "text",
+          "label": "Link secundário"
+        },
+        {
+          "id": "link_url",
+          "type": "url",
+          "label": "Endereço do link secundário"
+        }
       ],
       "default": [
         {
@@ -37,25 +77,50 @@
       "label": "Layout",
       "display": "buttons",
       "options": [
-        { "value": "split", "label": "Dividido" },
-        { "value": "overlay", "label": "Texto sobre a foto" },
-        { "value": "image", "label": "Só a imagem" }
+        {
+          "value": "split",
+          "label": "Dividido"
+        },
+        {
+          "value": "overlay",
+          "label": "Texto sobre a foto"
+        },
+        {
+          "value": "image",
+          "label": "Só a imagem"
+        }
       ],
       "default": "split",
       "help": "Só a imagem serve aos banners que já trazem o texto na arte."
     },
-    { "id": "flip", "type": "boolean", "label": "Foto à esquerda", "default": false, "visible_if": { "layout": "split" } },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Foto à esquerda",
+      "default": false,
+      "visible_if": {
+        "layout": "split"
+      }
+    },
     {
       "id": "align",
       "type": "select",
       "label": "Posição do texto",
       "display": "buttons",
       "options": [
-        { "value": "start", "label": "Esquerda" },
-        { "value": "center", "label": "Centro" }
+        {
+          "value": "start",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
       ],
       "default": "start",
-      "visible_if": { "layout": "overlay" }
+      "visible_if": {
+        "layout": "overlay"
+      }
     },
     {
       "id": "overlay",
@@ -65,7 +130,9 @@
       "max": 70,
       "step": 5,
       "default": 35,
-      "visible_if": { "layout": "overlay" }
+      "visible_if": {
+        "layout": "overlay"
+      }
     },
     {
       "id": "height",
@@ -73,14 +140,38 @@
       "label": "Altura",
       "display": "buttons",
       "options": [
-        { "value": "small", "label": "Baixa" },
-        { "value": "medium", "label": "Média" },
-        { "value": "large", "label": "Alta" }
+        {
+          "value": "small",
+          "label": "Baixa"
+        },
+        {
+          "value": "medium",
+          "label": "Média"
+        },
+        {
+          "value": "large",
+          "label": "Alta"
+        }
       ],
       "default": "medium"
     },
-    { "id": "full", "type": "boolean", "label": "Tela inteira", "default": false, "help": "Desligado, o banner fica na largura do conteúdo, com os cantos arredondados." },
-    { "id": "panel_color", "type": "color", "label": "Cor do painel", "help": "Vazio, segue a cor de superfície." },
-    { "id": "text_color", "type": "color", "label": "Cor do texto" }
+    {
+      "id": "full",
+      "type": "boolean",
+      "label": "Tela inteira",
+      "default": false,
+      "help": "Desligado, o banner fica na largura do conteúdo, com os cantos arredondados."
+    },
+    {
+      "id": "panel_color",
+      "type": "color",
+      "label": "Cor do painel",
+      "help": "Vazio, segue a cor de superfície."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto"
+    }
   ]
 }

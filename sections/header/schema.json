@@ -2,7 +2,9 @@
   "name": "Cabeçalho",
   "icon": "header",
   "pages": [],
-  "groups": ["header"],
+  "groups": [
+    "header"
+  ],
   "static": true,
   "settings": [
     {
@@ -12,8 +14,14 @@
       "group": "Layout",
       "display": "buttons",
       "options": [
-        { "value": "left", "label": "À esquerda" },
-        { "value": "center", "label": "No centro" }
+        {
+          "value": "left",
+          "label": "À esquerda"
+        },
+        {
+          "value": "center",
+          "label": "No centro"
+        }
       ],
       "default": "left"
     },
@@ -24,14 +32,32 @@
       "group": "Layout",
       "display": "buttons",
       "options": [
-        { "value": "bar", "label": "Links no cabeçalho" },
-        { "value": "drawer", "label": "Menu lateral" }
+        {
+          "value": "bar",
+          "label": "Links no cabeçalho"
+        },
+        {
+          "value": "drawer",
+          "label": "Menu lateral"
+        }
       ],
       "default": "bar",
       "help": "No celular, o menu abre sempre de lado."
     },
-    { "id": "sticky", "type": "boolean", "label": "Fixo ao rolar a página", "group": "Layout", "default": true },
-    { "id": "promotions", "type": "boolean", "label": "Promoções no menu", "group": "Menu", "default": true },
+    {
+      "id": "sticky",
+      "type": "boolean",
+      "label": "Fixo ao rolar a página",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "id": "promotions",
+      "type": "boolean",
+      "label": "Promoções no menu",
+      "group": "Menu",
+      "default": true
+    },
     {
       "id": "links",
       "type": "list",
@@ -40,12 +66,38 @@
       "max": 4,
       "help": "Depois das categorias, como Inspiração ou Sobre nós.",
       "fields": [
-        { "id": "label", "type": "text", "label": "Texto" },
-        { "id": "url", "type": "url", "label": "Link" }
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Texto"
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": "Link"
+        }
       ]
     },
-    { "id": "search_placeholder", "type": "text", "label": "Texto do campo", "group": "Busca", "default": "O que você procura?" },
-    { "id": "search_complete", "type": "boolean", "label": "Sugestões enquanto digita", "group": "Busca", "default": true },
-    { "id": "search_popular", "type": "boolean", "label": "Mais buscados ao clicar no campo", "group": "Busca", "default": true }
+    {
+      "id": "search_placeholder",
+      "type": "text",
+      "label": "Texto do campo",
+      "group": "Busca",
+      "default": "O que você procura?"
+    },
+    {
+      "id": "search_complete",
+      "type": "boolean",
+      "label": "Sugestões enquanto digita",
+      "group": "Busca",
+      "default": true
+    },
+    {
+      "id": "search_popular",
+      "type": "boolean",
+      "label": "Mais buscados ao clicar no campo",
+      "group": "Busca",
+      "default": true
+    }
   ]
 }
