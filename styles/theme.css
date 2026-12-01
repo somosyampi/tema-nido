@@ -421,6 +421,8 @@ yampi-section[data-space='large'] > .section {
 
   .announcement[data-moving] .announcement-group {
     flex-wrap: nowrap;
+    justify-content: space-around;
+    min-width: 100vw;
     padding-right: 28px;
   }
 
