@@ -1,6 +1,6 @@
 export type Specs = { rows: [string, string][]; notes: string[] }
 
-const PAIR = /^([^:]{1,40}?)\s*:\s*(.+)$/
+const PAIR = /^(\p{L}[^:]{0,39}?)\s*:\s*(?!\/\/)(.+)$/u
 const TABLE = /<table\b[\s\S]*?<\/table>/gi
 
 // `plain` vem de fora porque o Node não roda, no teste, o TypeScript do store-components em node_modules.

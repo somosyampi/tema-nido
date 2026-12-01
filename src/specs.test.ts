@@ -18,6 +18,13 @@ test('tabela de duas colunas vira a ficha', () => {
   })
 })
 
+test('endereço e hora não viram linha da ficha', () => {
+  assert.deepEqual(specs('<p>Material: Carvalho</p><p>Altura: 75 cm</p><p>https://loja.com.br/manual.pdf</p><p>10:30</p>'), {
+    rows: [['Material', 'Carvalho'], ['Altura', '75 cm']],
+    notes: ['https://loja.com.br/manual.pdf', '10:30'],
+  })
+})
+
 test('texto corrido fica como veio', () => {
   assert.equal(specs('<p>Uma poltrona confortável, com assento de espuma.</p><p>Atenção: lavar à mão.</p>'), null)
   assert.equal(specs(null), null)
