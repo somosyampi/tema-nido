@@ -18,6 +18,13 @@ test('tabela de duas colunas vira a ficha e as outras linhas, notas', () => {
   })
 })
 
+test('linha de três colunas não vira par, mesmo com uma célula vazia', () => {
+  assert.deepEqual(specs('<table><tr><td>Largura</td><td>2,10 m</td></tr><tr><td>Altura</td><td></td><td>cm</td></tr><tr><td>Peso</td><td>40 kg</td></tr></table>'), {
+    rows: [['Largura', '2,10 m'], ['Peso', '40 kg']],
+    notes: ['Altura cm'],
+  })
+})
+
 test('endereço e hora não viram linha da ficha', () => {
   assert.deepEqual(specs('<p>Material: Carvalho</p><p>Altura: 75 cm</p><p>https://loja.com.br/manual.pdf</p><p>10:30</p>'), {
     rows: [['Material', 'Carvalho'], ['Altura', '75 cm']],
