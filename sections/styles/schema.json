@@ -1,0 +1,127 @@
+{
+  "name": "Coleções por estilo",
+  "icon": "collections-grid",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Estilos"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Coleções por estilo"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Do escandinavo ao rústico: escolha o clima da sua casa."
+    },
+    {
+      "id": "tabs",
+      "type": "list",
+      "label": "Estilos",
+      "max": 5,
+      "fields": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Nome do estilo",
+          "help": "Vazio, vale o nome da coleção."
+        },
+        {
+          "id": "collection",
+          "type": "collection",
+          "label": "Coleção",
+          "products": 8
+        },
+        {
+          "id": "banners",
+          "type": "banners",
+          "label": "Foto do estilo",
+          "max": 1
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": "Descrição"
+        }
+      ],
+      "default": [
+        {
+          "label": "Escandinavo",
+          "text": "Madeira clara, linho cru e linhas simples, para uma casa que respira."
+        },
+        {
+          "label": "Rústico",
+          "text": "Texturas naturais, fibras e peças com marcas do tempo."
+        },
+        {
+          "label": "Minimalista",
+          "text": "Menos objetos e mais espaço, com cada peça no lugar certo."
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "type": "number",
+      "label": "Produtos por estilo",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "id": "more_label",
+      "type": "text",
+      "label": "Link para a coleção",
+      "default": "Ver o estilo completo",
+      "help": "Vazio, o link não aparece."
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Cor de fundo"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima da seção",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

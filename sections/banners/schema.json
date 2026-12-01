@@ -1,0 +1,68 @@
+{
+  "name": "Banners promocionais",
+  "icon": "banner",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Banners",
+      "max": 3
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "row",
+          "label": "Lado a lado"
+        },
+        {
+          "value": "mosaic",
+          "label": "Mosaico"
+        }
+      ],
+      "default": "row",
+      "help": "No mosaico, o primeiro banner fica maior."
+    },
+    {
+      "id": "full",
+      "type": "boolean",
+      "label": "Tela inteira",
+      "default": false
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima da seção",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

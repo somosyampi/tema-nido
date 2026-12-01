@@ -1,0 +1,125 @@
+{
+  "name": "Imagem com texto",
+  "icon": "text-banners",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagem",
+      "max": 1
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Nossa casa"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "help": "Cada linha do texto é uma linha do título.",
+      "default": "Peças feitas\npara durar"
+    },
+    {
+      "id": "text",
+      "type": "richtext",
+      "label": "Texto",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Conte de onde vêm os materiais, quem faz as peças e o cuidado que existe em cada etapa, da madeira ao acabamento."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão",
+      "default": "Conheça a nossa história",
+      "help": "Vazio, o botão não aparece."
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão",
+      "default": "/"
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Imagem à direita",
+      "default": false
+    },
+    {
+      "id": "media_width",
+      "type": "select",
+      "label": "Largura da imagem",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "half",
+          "label": "Metade"
+        },
+        {
+          "value": "wide",
+          "label": "Maior"
+        }
+      ],
+      "default": "half"
+    },
+    {
+      "id": "panel",
+      "type": "boolean",
+      "label": "Texto num painel",
+      "default": true,
+      "help": "O texto fica sobre a cor de superfície, ao lado da imagem."
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Cor de fundo"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima da seção",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

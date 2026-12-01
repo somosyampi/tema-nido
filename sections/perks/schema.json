@@ -1,0 +1,204 @@
+{
+  "name": "Benefícios",
+  "icon": "medal",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "groups": [
+    "footer"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "help": "Vazio, a seção mostra só os itens."
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Itens",
+      "max": 8,
+      "fields": [
+        {
+          "id": "icon",
+          "type": "select",
+          "label": "Ícone",
+          "display": "images",
+          "options": [
+            {
+              "value": "calendar",
+              "label": "Entrega agendada",
+              "image": "/icons/calendar.svg"
+            },
+            {
+              "value": "tools",
+              "label": "Montagem",
+              "image": "/icons/tools.svg"
+            },
+            {
+              "value": "truck",
+              "label": "Frete e entrega",
+              "image": "/icons/truck.svg"
+            },
+            {
+              "value": "ruler",
+              "label": "Medidas",
+              "image": "/icons/ruler.svg"
+            },
+            {
+              "value": "refresh",
+              "label": "Troca e devolução",
+              "image": "/icons/refresh.svg"
+            },
+            {
+              "value": "card",
+              "label": "Parcelamento",
+              "image": "/icons/card.svg"
+            },
+            {
+              "value": "pix",
+              "label": "Pix",
+              "image": "/icons/pix.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Garantia e segurança",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "leaf",
+              "label": "Sustentável",
+              "image": "/icons/leaf.svg"
+            },
+            {
+              "value": "box",
+              "label": "Embalagem",
+              "image": "/icons/box.svg"
+            },
+            {
+              "value": "chat",
+              "label": "Atendimento",
+              "image": "/icons/chat.svg"
+            },
+            {
+              "value": "star",
+              "label": "Qualidade",
+              "image": "/icons/star.svg"
+            },
+            {
+              "value": "gift",
+              "label": "Presente",
+              "image": "/icons/gift.svg"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Título"
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": "Texto"
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link",
+          "help": "Opcional, para a página que explica o benefício."
+        }
+      ],
+      "default": [
+        {
+          "icon": "calendar",
+          "title": "Entrega agendada",
+          "text": "Combine o melhor dia para receber os móveis em casa."
+        },
+        {
+          "icon": "tools",
+          "title": "Montagem",
+          "text": "Montagem por profissionais nas regiões atendidas."
+        },
+        {
+          "icon": "truck",
+          "title": "Envio para todo o Brasil",
+          "text": "Embalagem reforçada, da nossa casa até a sua."
+        },
+        {
+          "icon": "card",
+          "title": "Parcele sem juros",
+          "text": "No cartão de crédito, ou com desconto no Pix."
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "row",
+          "label": "Em linha"
+        },
+        {
+          "value": "cards",
+          "label": "Em cartões"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "id": "icon_color",
+      "type": "color",
+      "label": "Cor dos ícones"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Cor de fundo"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima da seção",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

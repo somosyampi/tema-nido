@@ -1,0 +1,219 @@
+{
+  "name": "Produto",
+  "icon": "shirt",
+  "pages": [
+    "product"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "show_breadcrumbs",
+      "type": "boolean",
+      "label": "Trilha de navegação",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_brand",
+      "type": "boolean",
+      "label": "Marca",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_ratings",
+      "type": "boolean",
+      "label": "Nota das avaliações",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_installments",
+      "type": "boolean",
+      "label": "Parcelas",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_warranty",
+      "type": "boolean",
+      "label": "Garantia",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "add_label",
+      "type": "text",
+      "label": "Texto do botão de compra",
+      "group": "Compra",
+      "placeholder": "Adicionar ao carrinho",
+      "default": "Adicionar ao carrinho"
+    },
+    {
+      "id": "low_stock",
+      "type": "number",
+      "label": "Aviso de estoque baixo",
+      "group": "Compra",
+      "help": "Com até quantas unidades o produto avisa que está acabando; 0 desliga o aviso.",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "id": "perks",
+      "type": "list",
+      "label": "Vantagens embaixo do botão",
+      "group": "Compra",
+      "max": 4,
+      "fields": [
+        {
+          "id": "icon",
+          "type": "select",
+          "label": "Ícone",
+          "display": "images",
+          "options": [
+            {
+              "value": "calendar",
+              "label": "Entrega agendada",
+              "image": "/icons/calendar.svg"
+            },
+            {
+              "value": "tools",
+              "label": "Montagem",
+              "image": "/icons/tools.svg"
+            },
+            {
+              "value": "truck",
+              "label": "Frete e entrega",
+              "image": "/icons/truck.svg"
+            },
+            {
+              "value": "ruler",
+              "label": "Medidas",
+              "image": "/icons/ruler.svg"
+            },
+            {
+              "value": "refresh",
+              "label": "Troca e devolução",
+              "image": "/icons/refresh.svg"
+            },
+            {
+              "value": "card",
+              "label": "Parcelamento",
+              "image": "/icons/card.svg"
+            },
+            {
+              "value": "pix",
+              "label": "Pix",
+              "image": "/icons/pix.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Garantia e segurança",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "leaf",
+              "label": "Sustentável",
+              "image": "/icons/leaf.svg"
+            },
+            {
+              "value": "box",
+              "label": "Embalagem",
+              "image": "/icons/box.svg"
+            },
+            {
+              "value": "chat",
+              "label": "Atendimento",
+              "image": "/icons/chat.svg"
+            },
+            {
+              "value": "star",
+              "label": "Qualidade",
+              "image": "/icons/star.svg"
+            },
+            {
+              "value": "gift",
+              "label": "Presente",
+              "image": "/icons/gift.svg"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Texto"
+        }
+      ],
+      "default": [
+        {
+          "icon": "calendar",
+          "text": "Entrega agendada, combinada depois da compra"
+        },
+        {
+          "icon": "tools",
+          "text": "Montagem disponível nas regiões atendidas"
+        },
+        {
+          "icon": "refresh",
+          "text": "7 dias para desistir da compra"
+        }
+      ]
+    },
+    {
+      "id": "show_kits",
+      "type": "boolean",
+      "label": "Kits",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "show_video",
+      "type": "boolean",
+      "label": "Vídeo do produto",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "description_open",
+      "type": "boolean",
+      "label": "Descrição aberta",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "shipping_title",
+      "type": "text",
+      "label": "Título",
+      "group": "Entrega e montagem",
+      "default": "Entrega e montagem",
+      "help": "Vazio, o quadro não aparece."
+    },
+    {
+      "id": "shipping_text",
+      "type": "richtext",
+      "label": "Texto",
+      "group": "Entrega e montagem",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "O frete e o prazo são calculados no checkout, a partir do seu CEP. Móveis grandes chegam com entrega agendada; consulte a montagem para a sua região."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Antes de comprar, confira as medidas da peça e da passagem por portas, escadas e elevadores."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

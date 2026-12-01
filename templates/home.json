@@ -1,0 +1,40 @@
+{
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero"
+    },
+    {
+      "id": "rooms",
+      "type": "rooms"
+    },
+    {
+      "id": "shelf",
+      "type": "shelf"
+    },
+    {
+      "id": "look",
+      "type": "look"
+    },
+    {
+      "id": "styles",
+      "type": "styles"
+    },
+    {
+      "id": "perks",
+      "type": "perks"
+    },
+    {
+      "id": "story",
+      "type": "image-text"
+    },
+    {
+      "id": "testimonials",
+      "type": "testimonials"
+    },
+    {
+      "id": "faq",
+      "type": "faq"
+    }
+  ]
+}

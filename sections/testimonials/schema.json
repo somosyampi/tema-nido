@@ -1,0 +1,133 @@
+{
+  "name": "Depoimentos",
+  "icon": "stars",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Depoimentos"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Quem já levou para casa"
+    },
+    {
+      "id": "reviews",
+      "type": "reviews",
+      "label": "Avaliações da loja",
+      "max": 12
+    },
+    {
+      "id": "quotes",
+      "type": "list",
+      "label": "Outros depoimentos",
+      "max": 12,
+      "help": "Para trazer elogios que chegaram por outros canais, como as redes sociais.",
+      "fields": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Nome"
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": "Depoimento"
+        },
+        {
+          "id": "detail",
+          "type": "text",
+          "label": "Detalhe",
+          "placeholder": "Comprou a poltrona Aurora"
+        },
+        {
+          "id": "rating",
+          "type": "select",
+          "label": "Nota",
+          "display": "buttons",
+          "options": [
+            {
+              "value": 5,
+              "label": "5"
+            },
+            {
+              "value": 4,
+              "label": "4"
+            },
+            {
+              "value": 3,
+              "label": "3"
+            },
+            {
+              "value": 0,
+              "label": "Sem nota"
+            }
+          ],
+          "default": 5
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grade"
+        },
+        {
+          "value": "rail",
+          "label": "Carrossel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Cor de fundo"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima da seção",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

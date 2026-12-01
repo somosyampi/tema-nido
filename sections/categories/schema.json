@@ -1,0 +1,110 @@
+{
+  "name": "Categorias",
+  "icon": "grid-2-plus",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Navegue por categoria"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Categorias",
+      "max": 12,
+      "help": "Vazio, a seção mostra as categorias principais da loja.",
+      "fields": [
+        {
+          "id": "category",
+          "type": "category",
+          "label": "Categoria"
+        },
+        {
+          "id": "banners",
+          "type": "banners",
+          "label": "Imagem",
+          "max": 1,
+          "help": "Vazio, vale a capa da categoria."
+        }
+      ]
+    },
+    {
+      "id": "style",
+      "type": "select",
+      "label": "Estilo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "circle",
+          "label": "Círculos"
+        },
+        {
+          "value": "tile",
+          "label": "Cartões"
+        },
+        {
+          "value": "pill",
+          "label": "Etiquetas"
+        }
+      ],
+      "default": "circle"
+    },
+    {
+      "id": "columns",
+      "type": "number",
+      "label": "Categorias por linha no computador",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Cor de fundo"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima da seção",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

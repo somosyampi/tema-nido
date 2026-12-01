@@ -1,0 +1,36 @@
+{
+  "name": "Barra de aviso",
+  "icon": "megaphone",
+  "pages": [],
+  "groups": [
+    "header"
+  ],
+  "limit": 1,
+  "settings": [
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Mensagens",
+      "help": "Uma por linha. Vazio, mostra as condições de pagamento da loja.",
+      "placeholder": "Frete grátis acima de R$ 499"
+    },
+    {
+      "id": "link",
+      "type": "url",
+      "label": "Link"
+    },
+    {
+      "id": "scroll",
+      "type": "boolean",
+      "label": "Mensagens deslizando",
+      "default": true,
+      "help": "Com mais de uma mensagem. Quem pede menos movimento no aparelho as vê paradas."
+    },
+    {
+      "id": "only_home",
+      "type": "boolean",
+      "label": "Só na página inicial",
+      "default": false
+    }
+  ]
+}

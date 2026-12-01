@@ -1,0 +1,109 @@
+{
+  "name": "Carrossel de imagens",
+  "icon": "banner",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Cantinhos de casa"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto"
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagens",
+      "max": 12
+    },
+    {
+      "id": "size",
+      "type": "select",
+      "label": "Tamanho das imagens",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "small",
+          "label": "Pequenas"
+        },
+        {
+          "value": "medium",
+          "label": "Médias"
+        },
+        {
+          "value": "large",
+          "label": "Grandes"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "id": "ratio",
+      "type": "select",
+      "label": "Formato",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "4 / 5",
+          "label": "Retrato"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Quadrado"
+        },
+        {
+          "value": "4 / 3",
+          "label": "Paisagem"
+        }
+      ],
+      "default": "4 / 5"
+    },
+    {
+      "id": "captions",
+      "type": "boolean",
+      "label": "Legendas",
+      "default": true,
+      "help": "A legenda é o nome do banner."
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima da seção",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium"
+    }
+  ]
+}

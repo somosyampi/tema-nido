@@ -1,0 +1,94 @@
+{
+  "name": "Rodapé",
+  "icon": "footer",
+  "pages": [],
+  "groups": [
+    "footer"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "tagline",
+      "type": "textarea",
+      "label": "Frase",
+      "default": "Peças pensadas\npara a casa que acolhe.",
+      "help": "Em destaque, no alto do rodapé. Cada linha do texto é uma linha da frase."
+    },
+    {
+      "id": "show_description",
+      "type": "boolean",
+      "label": "Descrição da loja",
+      "default": true
+    },
+    {
+      "id": "show_payments",
+      "type": "boolean",
+      "label": "Formas de pagamento",
+      "default": true
+    },
+    {
+      "id": "whatsapp",
+      "type": "boolean",
+      "label": "WhatsApp",
+      "group": "Contato",
+      "help": "Os contatos e as redes vêm dos dados da loja.",
+      "default": true
+    },
+    {
+      "id": "phone",
+      "type": "boolean",
+      "label": "Telefone",
+      "group": "Contato",
+      "default": false
+    },
+    {
+      "id": "email",
+      "type": "boolean",
+      "label": "E-mail",
+      "group": "Contato",
+      "default": true
+    },
+    {
+      "id": "instagram",
+      "type": "boolean",
+      "label": "Instagram",
+      "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "facebook",
+      "type": "boolean",
+      "label": "Facebook",
+      "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "pinterest",
+      "type": "boolean",
+      "label": "Pinterest",
+      "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "youtube",
+      "type": "boolean",
+      "label": "YouTube",
+      "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "tiktok",
+      "type": "boolean",
+      "label": "TikTok",
+      "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "twitter",
+      "type": "boolean",
+      "label": "X (Twitter)",
+      "group": "Redes sociais",
+      "default": true
+    }
+  ]
+}

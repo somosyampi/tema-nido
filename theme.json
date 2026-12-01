@@ -1,0 +1,56 @@
+{
+  "name": "Nido",
+  "version": "1.0.0",
+  "model": 2,
+  "hosts": {
+    "frame": [
+      "https://www.youtube-nocookie.com"
+    ],
+    "img": [
+      "https://i.ytimg.com"
+    ]
+  },
+  "catalog": {
+    "description": "Um tema acolhedor para lojas de casa, móveis e decoração, em madeira clara, linho e tons de oliva e argila. Traz compra por ambiente, fotos de ambiente com pontos que levam aos produtos, coleções por estilo e a ficha de materiais e medidas na página de produto.",
+    "highlights": [
+      "Feito para lojas de móveis, decoração e utilidades para a casa",
+      "Compre por ambiente: sala, quarto, cozinha e os outros cômodos da loja",
+      "Fotos de ambiente com pontos que abrem cada produto",
+      "Coleções por estilo em abas, sem recarregar a página",
+      "Ficha de materiais e medidas montada a partir do produto",
+      "Entrega agendada e montagem em destaque, na home e no produto",
+      "Três estilos prontos, com cabeçalho, carrinho, rodapé e cards próprios",
+      "Cores, fontes, cantos, botões e cards ajustáveis no editor visual"
+    ],
+    "changes": [
+      "Primeira versão do tema."
+    ],
+    "demo": "https://tema-nido.yampi-store.com",
+    "images": [
+      {
+        "src": "catalogo/inicio-computador.webp",
+        "alt": "Página inicial no computador, no estilo Bétula, com o banner dividido da nova coleção"
+      },
+      {
+        "src": "catalogo/inicio-celular.webp",
+        "alt": "Página inicial no celular, no estilo Bétula"
+      },
+      {
+        "src": "catalogo/produto-computador.webp",
+        "alt": "Página de produto no computador, no estilo Oliva, com o cabeçalho centralizado e a descrição em abas"
+      },
+      {
+        "src": "catalogo/produto-celular.webp",
+        "alt": "Página de produto no celular, com o botão de compra fixo"
+      },
+      {
+        "src": "catalogo/categoria-computador.webp",
+        "alt": "Categoria no computador, no estilo Argila, com o cabeçalho mínimo e os cards sem moldura"
+      },
+      {
+        "src": "catalogo/categoria-celular.webp",
+        "alt": "Categoria no celular, com os atalhos para as subcategorias"
+      }
+    ]
+  }
+}
