@@ -51,6 +51,32 @@ uso; este arquivo, como trabalhar no tema.
    carregado do Google em tempo de execução. Fonte nova entra no `fonts.css`, nas opções do
    `settings_schema.json` e no pré-carregamento do `src/index.tsx`.
 
+## Estilo do tema
+
+- **Segmento:** casa, móveis e decoração, de quem monta a casa aos poucos e compra pensando no ambiente.
+- **Tom:** acolhedor e caseiro, em madeira clara, linho, oliva e argila. Os textos falam como quem cuida da
+  própria casa ("Peças que a gente usaria na própria sala, escolhidas a dedo", "Uma casa se faz aos poucos") e
+  são práticos quando é preciso ("Meça o espaço e a passagem por portas e corredores"). Dizem ambiente, cômodo,
+  cantinho, peça.
+- **Tipografia:** Gloock nos títulos, serifa de alto contraste e curvas cheias, no peso 400; Outfit no texto,
+  geométrica e limpa. A Libre Caslon Text, de livro, é a dos títulos do Argila. Rótulos em maiúsculas espaçadas.
+- **Cores:** `--color-background` linho, `--color-surface` areia, `--color-text` marrom escuro, `--color-accent`
+  oliva (aviso e destaques) e `--color-sale` argila. O botão principal é marrom; o rodapé, verde-musgo escuro.
+- **Formas e ritmo:** cantos suaves de 16px (`--r`), que valem também para as fotos (`media_shape`, com arco e
+  reto como opções), botão em pílula e sombra macia (`--shadow`). O card põe a foto quadrada, inteira, sobre a
+  superfície; seções de 56 a 112px vezes `density`, página de até 1320px.
+- **Variações:** cabeçalho em linha, centralizado ou mínimo; carrinho em gaveta, janela ou flutuante; rodapé com
+  a marca grande, em colunas ou mínimo; card sobre a superfície, com contorno ou sem moldura; galeria ao lado,
+  embaixo ou em grade; filtros na lateral, no topo ou num painel; banner principal dividido, com o texto sobre a
+  foto ou só a imagem; categorias em círculos, cartões ou etiquetas; ambientes em fotos ou ícones.
+- **Presets:** Bétula (o padrão), Argila (terracota e bege quente, Libre Caslon, botão terracota em maiúsculas,
+  fotos em arco, card sem moldura e centrado, mais espaço, cabeçalho mínimo e transparente) e Oliva (verde-oliva,
+  Outfit nos títulos, botão e cantos menores, card com contorno, cabeçalho centralizado).
+- **Fotos:** ambientes arrumados e vividos, em luz natural de janela: madeira, linho, cerâmica, palha e plantas;
+  no "Compre o ambiente", espaço livre em volta das peças para os pontos. Sem rosto identificável nem logo.
+- **Evite:** cor fria ou saturada, preto puro, canto reto, o branco frio de showroom e produto recortado em fundo
+  branco nos banners, que pedem ambiente.
+
 ## Antes de dar por pronto
 
 - `npm run build`: valida o contrato e compila. `npm test`: a ficha de materiais e medidas.
@@ -80,5 +106,5 @@ uso; este arquivo, como trabalhar no tema.
 
 ## Pull requests
 
-- Toda mudança entra por branch e pull request, com a label `headless-store`. O merge fica com quem revisa.
+- Toda mudança entra por branch e pull request. O merge fica com quem revisa.
 - A descrição é curta, em português: o que muda, por quê, o que quem usa precisa trocar e como foi conferido.
