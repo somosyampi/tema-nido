@@ -3,7 +3,7 @@ import { CloseIcon, MenuIcon, SearchIcon } from '@yampi/store-components/icons'
 import { toRoute } from '@yampi/store-components/lib/routes'
 import { SearchBox } from '@yampi/store-components/search'
 import { Icon } from '../../src/icons'
-import type { Props, Settings } from '../../src/shared'
+import { lines, type Props, type Settings } from '../../src/shared'
 import Image from '../../src/shims/image'
 import Link from '../../src/shims/link'
 
@@ -19,7 +19,8 @@ export default function Header({ settings, store, model }: Props) {
       storeId={store.id}
       complete={settings.search_complete !== false}
       popular={settings.search_popular !== false}
-      labels={settings.search_placeholder ? { placeholder: settings.search_placeholder } : undefined}
+      terms={lines(settings.search_terms)}
+      labels={{ ...(settings.search_placeholder && { placeholder: settings.search_placeholder }), ...(settings.search_title && { top: settings.search_title }) }}
     />
   )
 
