@@ -569,6 +569,7 @@ body:not(:has(.home)) .announcement[data-only-home] {
   max-width: none;
   margin: 0;
   padding: 20px var(--gutter) 28px;
+  overflow: visible;
   border: 0;
   background: var(--header-background);
   color: var(--header-text);
