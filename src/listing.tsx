@@ -96,7 +96,10 @@ export function ListingView({ store, listing, settings, globals, empty, after }:
   const parent = found?.parent ?? found?.category
   const siblings = settings.show_subcategories ? (parent?.children?.data ?? []) : []
   const mode = globals.listing_filters ?? 'sidebar'
-  const facets = mode === 'hidden' ? [] : listing.facets
+  const facets =
+    mode === 'hidden'
+      ? []
+      : listing.facets.filter(({ param }) => (settings.filter_brands || !param.startsWith('brand')) && (settings.filter_categories || !param.startsWith('categor')))
   const href = (state: ListingState) => listingHref(listing.base, state, listing.extra)
   const { state } = listing
   const sorts = ORDER.filter((sort) => settings[`sort_${sort}`] !== false)
@@ -155,7 +158,17 @@ export function ListingView({ store, listing, settings, globals, empty, after }:
       </div>
 
       <div className="listing-body">
-        {mode !== 'top' && <Filters facets={facets} state={state} base={listing.base} extra={listing.extra} total={listing.total} />}
+        {mode !== 'top' && (
+          <Filters
+            facets={facets}
+            state={state}
+            base={listing.base}
+            extra={listing.extra}
+            total={listing.total}
+            open={settings.filters_open === 'all' ? undefined : Number(settings.filters_open)}
+            exclusive={settings.filters_exclusive}
+          />
+        )}
         <div className="listing-results">
           {listing.products.length > 0 ? <Grid products={listing.products} settings={globals} eager={4} sizes={sizes} /> : <p className="empty">{empty || 'Nenhum produto encontrado.'}</p>}
           <Pagination state={state} pages={listing.pages} href={href} />
