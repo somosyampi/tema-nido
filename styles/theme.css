@@ -3422,6 +3422,10 @@ button.gallery-main:enabled {
   font-size: 14px;
 }
 
+.cashback-from {
+  color: var(--color-muted);
+}
+
 .stock-low {
   color: var(--color-sale);
   font-size: 14px;
