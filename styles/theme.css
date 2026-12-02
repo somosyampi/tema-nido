@@ -3531,6 +3531,23 @@ button.gallery-main:enabled {
   background: color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
+.spend-tiers-note {
+  margin-top: 4px;
+}
+
+.spend-tiers ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.spend-tiers li {
+  padding: 12px 16px;
+  border-radius: var(--r);
+  background: var(--color-surface);
+  font-size: 15px;
+}
+
 [data-tiers='cards'] .tiers ul {
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
 }
