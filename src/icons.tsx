@@ -28,7 +28,7 @@ export const PERK_ICONS: Record<string, string[]> = {
   gift: ['M4 10h16v10H4Z', 'M3 7h18v3H3Z', 'M12 7v13', 'M12 7c-1.5-3-5-3-5-1s3 1 5 1ZM12 7c1.5-3 5-3 5-1s-3 1-5 1Z'],
 }
 
-const ICONS: Record<string, string[]> = { ...ROOM_ICONS, ...PERK_ICONS, arrow: ['M5 12h14', 'M13 6l6 6-6 6'], plus: ['M12 5v14M5 12h14'] }
+const ICONS: Record<string, string[]> = { ...ROOM_ICONS, ...PERK_ICONS, arrow: ['M5 12h14', 'M13 6l6 6-6 6'], plus: ['M12 5v14M5 12h14'], lock: ['M6 11h12v9H6Z', 'M9 11V8a3 3 0 0 1 6 0v3'], check: ['M5 12.5l4.5 4.5L19 7.5'] }
 
 export function Icon({ name, className = 'icon' }: { name: string; className?: string }) {
   const paths = ICONS[name]
