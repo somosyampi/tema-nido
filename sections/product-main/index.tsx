@@ -13,9 +13,9 @@ import type { ReactNode } from 'react'
 import { Icon } from '../../src/icons'
 import type { Props, Settings } from '../../src/shared'
 
-const PHOTO_SIZES = '(min-width: 900px) 50vw, 92vw'
-const THUMB = { width: 72, height: 72 }
-const TILE = { width: 480, height: 480 }
+export const PHOTO_SIZES = '(min-width: 900px) 50vw, 92vw'
+export const THUMB = { width: 72, height: 72 }
+export const TILE = { width: 480, height: 480 }
 const KIT_LABELS = { add: 'Adicionar kit ao carrinho' }
 
 const cashbackText = (text: string) => text.replaceAll('{percentual}', '{percent}%').replaceAll('{valor}', '{value}').replaceAll('{minimo}', '{min}')
