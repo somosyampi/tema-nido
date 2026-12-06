@@ -52,6 +52,28 @@ uso; este arquivo, como trabalhar no tema.
    carregado do Google em tempo de execução. Fonte nova entra no `fonts.css`, nas opções do
    `settings_schema.json` e no pré-carregamento do `src/index.tsx`.
 
+## Landing pages
+
+A landing page é a página de venda de um produto, em `/pages/{slug}`. O documento dela é da loja, e o tema só a
+desenha.
+
+- `templates/landing.json`: a composição com que uma landing page nova começa (contagem regressiva, compra,
+  garantias, imagem e texto, avaliações e perguntas frequentes), sem seção fixa.
+- `sections/kit-*/`: as 8 seções do kit de conversão (`kit-offer`, `kit-countdown`, `kit-visitors`,
+  `kit-combos`, `kit-reviews`, `kit-guarantees`, `kit-faq` e `kit-story`). Cada uma desenha só com
+  `model.page === 'landing'` e leva só o `index.tsx`: o schema vem do núcleo, e o build recusa o tema se faltar
+  alguma.
+- A compra (`LandingOffer`), a contagem regressiva (`LandingCountdown`) e as pessoas na loja (`LandingVisitors`)
+  são ilhas registradas no `src/client.tsx`. A compra recebe só os campos do produto que usa e aproveita o
+  invólucro e o tamanho das fotos da página de produto (`sections/product-main/`). O botão do kit diz "Adicionar
+  kit ao carrinho" (`addKit`, o padrão do componente), com a palavra "carrinho" do tema.
+- O CSS das classes `landing-*` fica no fim do `styles/theme.css`, com os tokens do tema. Os ícones `lock` e
+  `check` das garantias estão no `src/icons.tsx`.
+- Têm `landing` em `pages` as seções de conteúdo que só leem os próprios campos: `banners`, `carousel`, `faq`,
+  `image-text`, `perks`, `testimonials`, `text` e `video`. As outras (`categories`, `featured`, `hero`, `look`,
+  `rooms`, `shelf` e `styles`) ficaram de fora: listam outros produtos, levam para outras páginas da loja ou
+  servem só à página inicial.
+
 ## Estilo do tema
 
 - **Segmento:** casa, móveis e decoração, de quem monta a casa aos poucos e compra pensando no ambiente.
