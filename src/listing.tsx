@@ -77,7 +77,7 @@ export function ListingView({ store, listing, settings, globals, empty, after }:
   const sizes = `(min-width: 1000px) ${desktop}, (min-width: 700px) ${Math.ceil(100 / Math.min(columns, 4))}vw, ${Math.ceil(100 / (settings.columns_mobile ?? 2))}vw`
 
   return (
-    <div className="page listing" data-filters={facets.length ? mode : 'hidden'} data-align={settings.title_align} style={style}>
+    <div data-yampi-listing="" className="page listing" data-filters={facets.length ? mode : 'hidden'} data-align={settings.title_align} style={style}>
       <header className="listing-head">
         {settings.show_breadcrumbs && <Crumbs trail={found?.parent ? [{ name: found.parent.name, href: `/${found.parent.slug}` }] : []} current={listing.title} siteUrl={listing.siteUrl} />}
         <h1>{listing.title}</h1>
