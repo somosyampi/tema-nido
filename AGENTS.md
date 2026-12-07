@@ -88,6 +88,20 @@ desenha.
 - Depois da troca, o `src/client.tsx` monta as ilhas da área nova (evento `yampi:listing`) e solta as que saíram
   da página.
 
+## Largura e página de produto
+
+- A configuração global "Largura da página" (`page_layout`) escolhe entre a página contida e a tela cheia. Na
+  tela cheia, o `<main>` leva `data-width="full"`, a `--max` vira `100vw` e o bloco do fim do `styles/theme.css`
+  leva o destaque e os banners até a borda, sem cantos arredondados, dá à vitrine de 4 a 6 colunas e aumenta a
+  galeria do produto; o texto longo (`.prose`) fica em 72ch.
+- A descrição e os detalhes do produto têm dois layouts, no campo "Descrição e detalhes" (`info_layout`) da
+  seção do produto: cartões, o padrão, com um cartão arredondado por assunto (`.info-card`), e abas ou sanfonas,
+  que segue "Informações do produto" (`product_info`) nas configurações. A ficha técnica fica na seção
+  `product-specs`, que lê os pares com o `specs` de `@yampi/store-components/lib/specs`.
+- Os detalhes passam pelo `Specs` do store-components: as linhas "nome: valor" e as tabelas de duas colunas
+  viram uma lista de pares (`dl.specs`), e o resto fica como texto. O tema não inventa campos de produto:
+  medidas e cuidados só aparecem quando o lojista os escreve nas especificações.
+
 ## Estilo do tema
 
 - **Segmento:** casa, móveis e decoração, de quem monta a casa aos poucos e compra pensando no ambiente.

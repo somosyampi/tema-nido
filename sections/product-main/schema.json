@@ -353,6 +353,25 @@
       "help": "Em destaque: num bloco na cor de superfície, com o botão cheio."
     },
     {
+      "id": "info_layout",
+      "type": "select",
+      "label": "Descrição e detalhes",
+      "group": "Conteúdo",
+      "default": "cards",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "cards",
+          "label": "Cartões"
+        },
+        {
+          "value": "panels",
+          "label": "Abas ou sanfonas"
+        }
+      ],
+      "help": "Cartões: um cartão arredondado por assunto. Abas ou sanfonas: como em Informações do produto, nas configurações."
+    },
+    {
       "id": "show_video",
       "type": "boolean",
       "label": "Vídeo do produto",
