@@ -20,7 +20,18 @@ const KIT_LABELS = { add: 'Adicionar kit ao carrinho' }
 
 const cashbackText = (text: string) => text.replaceAll('{percentual}', '{percent}%').replaceAll('{valor}', '{value}').replaceAll('{minimo}', '{min}')
 
-function Info({ tabs, panels }: { tabs: boolean; panels: { title: string; open?: boolean; body: ReactNode }[] }) {
+function Info({ tabs, cards, panels }: { tabs: boolean; cards: boolean; panels: { title: string; open?: boolean; body: ReactNode }[] }) {
+  if (cards)
+    return (
+      <div className="info-cards">
+        {panels.map((panel) => (
+          <section key={panel.title} className="info-card">
+            <h2>{panel.title}</h2>
+            {panel.body}
+          </section>
+        ))}
+      </div>
+    )
   if (!tabs) return panels.map((panel) => <Accordion key={panel.title} title={panel.title} open={panel.open}>{panel.body}</Accordion>)
 
   return (
@@ -131,7 +142,7 @@ export default function ProductMain({ settings, store, model }: Props) {
         {settings.show_spend && product.spend && <SpendTiers tiers={product.spend} labels={{ ...(settings.spend_title && { title: settings.spend_title }), note: settings.spend_note }} />}
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={settings.kits_title ? { ...KIT_LABELS, eyebrow: settings.kits_title } : KIT_LABELS} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
-        {panels.length > 0 && <Info tabs={model.settings.product_info === 'tabs'} panels={panels} />}
+        {panels.length > 0 && <Info tabs={model.settings.product_info === 'tabs'} cards={settings.info_layout !== 'panels'} panels={panels} />}
       </ProductView>
     </div>
   )

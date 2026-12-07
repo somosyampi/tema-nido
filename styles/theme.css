@@ -4946,3 +4946,25 @@ main[data-width='full'] .hero {
 main[data-width='full'] :is(.hero-slide, .hero-art img, .hero-track, .banners .banner img) {
   border-radius: 0;
 }
+
+.info-cards {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.info-card {
+  padding: clamp(18px, 2vw, 24px);
+  border-radius: var(--r);
+  background: var(--color-surface);
+}
+
+.info-card > h2 {
+  margin-bottom: 10px;
+  font-size: calc(20px * var(--scale));
+}
+
+.info-card .prose {
+  color: var(--color-muted);
+  font-size: 15px;
+}

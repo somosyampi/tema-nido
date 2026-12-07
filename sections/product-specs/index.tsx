@@ -1,15 +1,14 @@
-import { plain } from '@yampi/store-components/lib/format'
 import { plural } from '@yampi/store-components/lib/labels'
+import { specs } from '@yampi/store-components/lib/specs'
 import { Prose } from '@yampi/store-components/prose'
 import { RichText } from '@yampi/store-components/rich-text'
 import { Icon } from '../../src/icons'
 import { Hint, Title, type Props } from '../../src/shared'
-import { specs } from '../../src/specs'
 
 export default function ProductSpecs({ settings, model, preview }: Props) {
   if (model.page !== 'product') return null
   const { product } = model
-  const sheet = specs(product.specifications, plain)
+  const sheet = specs(product.specifications)
   const rows = [...(sheet?.rows ?? [])]
   if (settings.show_variations) for (const variation of product.variations) rows.push([variation.name, variation.values.data.map((value) => value.value).join(', ')])
   if (settings.show_brand && product.brand) rows.push(['Marca', product.brand])
