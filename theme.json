@@ -22,6 +22,34 @@
       "Três estilos prontos, com cabeçalho, carrinho, rodapé e cards próprios",
       "Cores, fontes, cantos, botões e cards ajustáveis no editor visual"
     ],
+    "segments": [
+      "casa-e-decoracao"
+    ],
+    "features": [
+      "mega-menu",
+      "compre-o-look",
+      "vitrine-com-abas",
+      "especificacoes-tecnicas",
+      "tela-cheia",
+      "cabecalho-fixo",
+      "segunda-foto",
+      "perguntas-frequentes",
+      "filtros-sem-recarregar",
+      "busca-com-sugestoes",
+      "compra-rapida",
+      "formatos-de-carrinho",
+      "layouts-de-galeria",
+      "barra-de-compra-fixa",
+      "video-do-produto",
+      "cashback",
+      "preco-por-quantidade",
+      "compre-junto",
+      "avaliacoes-e-perguntas",
+      "estoque-baixo",
+      "depoimentos",
+      "landing-pages",
+      "estilos-prontos"
+    ],
     "changes": [
       "Largura da página: contida ou em tela cheia, com banners até a borda e vitrine de 4 a 6 colunas nas telas grandes",
       "Descrição e entrega do produto em cartões arredondados, um por assunto, ou abas e sanfonas como antes",
