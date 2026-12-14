@@ -1,5 +1,5 @@
-import type { Banner } from '@yampi/store-components/lib/home'
-import { toRoute } from '@yampi/store-components/lib/routes'
+import type { Banner } from '@useyampi/store-components/lib/home'
+import { toRoute } from '@useyampi/store-components/lib/routes'
 import type { CSSProperties } from 'react'
 import { RailButtons } from '../../src/rail'
 import { Photo, SectionHead, exampleBanner, type Props } from '../../src/shared'

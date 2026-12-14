@@ -1,7 +1,7 @@
-import { plural } from '@yampi/store-components/lib/labels'
-import { specs } from '@yampi/store-components/lib/specs'
-import { Prose } from '@yampi/store-components/prose'
-import { RichText } from '@yampi/store-components/rich-text'
+import { plural } from '@useyampi/store-components/lib/labels'
+import { specs } from '@useyampi/store-components/lib/specs'
+import { Prose } from '@useyampi/store-components/prose'
+import { RichText } from '@useyampi/store-components/rich-text'
 import { Icon } from '../../src/icons'
 import { Hint, Title, type Props } from '../../src/shared'
 

@@ -1,5 +1,5 @@
-import { Payments } from '@yampi/store-components/payments'
-import { whatsappUrl } from '@yampi/store-components/topbar'
+import { Payments } from '@useyampi/store-components/payments'
+import { whatsappUrl } from '@useyampi/store-components/topbar'
 import { Title, type Props } from '../../src/shared'
 
 const NETWORKS: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', pinterest: 'Pinterest', youtube: 'YouTube', tiktok: 'TikTok', twitter: 'X' }

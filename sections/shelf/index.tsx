@@ -1,4 +1,4 @@
-import type { CollectionValue } from '@yampi/storefront-core/model'
+import type { CollectionValue } from '@useyampi/storefront-core/model'
 import type { CSSProperties } from 'react'
 import { RailButtons } from '../../src/rail'
 import { ExampleGrid, Grid, Hint, SectionHead, tone, type Props } from '../../src/shared'

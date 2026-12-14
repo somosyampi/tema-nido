@@ -1,4 +1,4 @@
-import { https, type Banner } from '@yampi/store-components/lib/home'
+import { https, type Banner } from '@useyampi/store-components/lib/home'
 import type { CSSProperties } from 'react'
 import { Icon } from '../../src/icons'
 import { Hint, Photo, SectionHead, tone, type Props, type Settings } from '../../src/shared'
