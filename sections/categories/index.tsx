@@ -1,4 +1,4 @@
-import { https } from '@yampi/store-components/lib/home'
+import { https } from '@useyampi/store-components/lib/home'
 import type { CSSProperties } from 'react'
 import { SectionHead, tone, type Props, type Settings } from '../../src/shared'
 import Image from '../../src/shims/image'

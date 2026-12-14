@@ -1,4 +1,4 @@
-import type { CardProduct } from '@yampi/store-components/lib/types'
+import type { CardProduct } from '@useyampi/store-components/lib/types'
 import { Action, ExampleGrid, Grid, Hint, Photo, SectionHead, exampleBanner, tone, type Props } from '../../src/shared'
 
 export default function Featured({ settings, store, model, preview }: Props) {

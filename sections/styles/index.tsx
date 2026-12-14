@@ -1,4 +1,4 @@
-import type { CollectionValue } from '@yampi/storefront-core/model'
+import type { CollectionValue } from '@useyampi/storefront-core/model'
 import { Icon } from '../../src/icons'
 import { ExampleGrid, Grid, Hint, Photo, SectionHead, tone, type Props, type Settings } from '../../src/shared'
 
